@@ -1,0 +1,228 @@
+---
+import AppWindow from "../modules/AppWindow.astro";
+import ChannelIcon from "../binah/ChannelIcon.astro";
+import { ICONS } from "../modules/icons";
+import type { SectorContent } from "../../data/sectors/types";
+
+type Props = Pick<SectorContent, "example" | "icon">;
+const { example, icon } = Astro.props;
+const initials = example.contact.split(" ").map((word) => word[0]).join("");
+const isChat = "channel" in example;
+const label = isChat ? (example.channel === "instagram" ? "Instagram" : "WhatsApp") : example.label;
+const context = isChat
+  ? `Conversación por ${label}. ${example.messages[0]} ${example.messages[3]}`
+  : `${label}. ${example.activity.map((item) => item.detail).join(" ")}`;
+---
+
+<AppWindow
+  url={isChat ? "app.binah.co/crm/inbox" : example.url}
+  label={`Ejemplo ilustrativo. ${context} ${example.title}. ${example.status}. ${example.next}.`}
+>
+  <div class="example">
+    <div>
+      <div class="contact">
+        <span class="avatar">{initials}</span>
+        <div>
+          <strong>{example.contact}</strong>
+          <span class="channel">{isChat && <ChannelIcon name={example.channel} size={15} />}{label}</span>
+        </div>
+      </div>
+      {isChat ? (
+        <div class="messages">
+          {example.messages.map((message) => <p>{message}</p>)}
+        </div>
+      ) : (
+        <ol class="activity">
+          {example.activity.map((item) => (
+            <li>
+              <span class="glyph"><svg viewBox="0 0 24 24" set:html={ICONS[item.icon]} /></span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+    <div class="record">
+      <div class="record-head">
+        <span class="glyph"><svg viewBox="0 0 24 24" set:html={ICONS[icon]} /></span>
+        <strong>{example.title}</strong>
+      </div>
+      <span class="status">{example.status}</span>
+      <dl>
+        {example.fields.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <div class="next">
+        <span>Siguiente paso</span>
+        <strong>{example.next}</strong>
+      </div>
+    </div>
+  </div>
+</AppWindow>
+
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .contact, .record-head, .channel, .status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--hp-line);
+  }
+  .avatar, .glyph {
+    display: grid;
+    place-items: center;
+    background: var(--hp-lavender);
+    color: var(--hp-purple);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  .channel {
+    gap: 5px;
+    font-size: 12px;
+    color: var(--hp-mute);
+    margin-top: 2px;
+  }
+  .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(20px, 2.5vw, 36px);
+  }
+  .messages p {
+    margin: 0;
+    align-self: flex-start;
+    max-width: min(82%, 29em);
+    padding: 11px 15px;
+    background: var(--hp-alt);
+    border-radius: 16px 16px 16px 4px;
+    text-wrap: pretty;
+  }
+  .messages p:nth-child(even) {
+    align-self: flex-end;
+    color: white;
+    background: var(--hp-purple);
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 8px 20px -12px var(--hp-purple);
+  }
+  .activity {
+    list-style: none;
+    padding: 0 clamp(20px, 2.5vw, 36px);
+    margin: 0;
+  }
+  .activity li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: clamp(18px, 2vw, 26px);
+  }
+  .activity li + li {
+    border-top: 1px solid var(--hp-line);
+  }
+  .activity .glyph {
+    background: var(--hp-alt);
+    color: var(--hp-body);
+  }
+  .activity li:last-child .glyph {
+    background: #def7eb;
+    color: #146444;
+  }
+  .activity p {
+    margin: 4px 0 0;
+    color: var(--hp-mute);
+    text-wrap: pretty;
+  }
+  .record {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(20px, 2.5vw, 36px);
+    background: #fbfbf9;
+    border-left: 1px solid var(--hp-line);
+  }
+  .record-head {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .glyph {
+    flex-shrink: 0;
+    border-radius: 12px;
+  }
+  .glyph svg {
+    width: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+  .status {
+    gap: 7px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: 5px 11px;
+    color: #146444;
+    background: #def7eb;
+  }
+  .status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #229464;
+    border-radius: 50%;
+  }
+  dl {
+    margin: 14px 0 22px;
+    width: 100%;
+  }
+  dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 11px;
+  }
+  dl > div + div {
+    border-top: 1px solid var(--hp-line);
+  }
+  dt { color: var(--hp-mute); }
+  dd { text-align: right; font-weight: 500; }
+  .next {
+    width: 100%;
+    padding: 15px 18px;
+    margin-top: auto;
+    border-radius: 12px;
+    background: #f0edff;
+  }
+  .next span {
+    display: block;
+    margin-bottom: 5px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--hp-purple);
+    text-transform: uppercase;
+  }
+  @media (max-width: 760px) {
+    .example { grid-template-columns: minmax(0, 1fr); font-size: 13px; }
+    .contact, .record, .messages { padding: 16px; }
+    .messages p { max-width: 90%; }
+    .activity { padding: 0 16px; }
+    .activity li { gap: 12px; }
+    .record { border-left: 0; border-top: 1px solid var(--hp-line); }
+    .record-head { font-size: 16px; }
+    dl { margin: 8px 0 12px; }
+  }
+</style>

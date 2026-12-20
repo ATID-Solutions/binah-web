@@ -1,5 +1,6 @@
 ---
 import { FEATURED_SOLUTIONS, getMarketingPageBySlug } from "../../lib/marketing-pages";
+import { sectors } from "../../data/sectors";
 
 // Titles mirror each landing page's search terms, so the home links to the
 // use-case pages with descriptive anchor text.
@@ -105,6 +106,16 @@ const more = moreLabels.flatMap(([slug, label]) => {
         ))
       }
     </ul>
+
+    <div class="more hp-reveal">
+      <span class="more-label">Por sector</span>
+      <ul>
+        {sectors.map(({ path, hero }) => <li><a href={path}>{hero.crumb}</a></li>)}
+      </ul>
+      <a href="/sectores" class="hp-link">
+        Explorar sectores <span class="hp-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
 
     <div class="more hp-reveal">
       <span class="more-label">Y más soluciones</span>

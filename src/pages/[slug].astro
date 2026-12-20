@@ -11,6 +11,7 @@ import {
   type MarketingPageDetail,
 } from "../lib/marketing-pages";
 import { absoluteUrl } from "../lib/seo";
+import { sectors } from "../data/sectors";
 import { waUrl } from "../components/binah/whatsapp";
 
 const slug = Astro.params.slug ?? "";
@@ -28,6 +29,7 @@ const pageTitle = page?.title ?? "Página no encontrada — Binah";
 const pageDescription =
   page?.description ?? "La página que buscas no existe o cambió de lugar.";
 const related = page ? getRelatedPages(page) : [];
+const relatedSectors = sectors.filter((sector) => sector.solutions.slugs.includes(slug));
 
 const faqSchema =
   page && page.faqs.length > 0
@@ -314,6 +316,14 @@ const typedPage = page as MarketingPageDetail;
                   ))
                 }
               </div>
+              {relatedSectors.length > 0 && (
+                <nav class="source-links sector-links" aria-label="Casos de uso por sector">
+                  <span class="eyebrow">Por sector</span>
+                  {relatedSectors.map(({ path, hero }) => (
+                    <a href={path}>{hero.crumb}<span aria-hidden="true">→</span></a>
+                  ))}
+                </nav>
+              )}
             </section>
 
             <CtaBand
@@ -331,3 +341,13 @@ const typedPage = page as MarketingPageDetail;
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .sector-links {
+    margin-top: 28px;
+    align-items: center;
+  }
+  .sector-links .eyebrow {
+    margin-right: 10px;
+  }
+</style>

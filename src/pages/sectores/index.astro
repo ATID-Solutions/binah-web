@@ -1,0 +1,148 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/binah/Nav.astro";
+import Footer from "../../components/binah/Footer.astro";
+import HomeCta from "../../components/home/HomeCta.astro";
+import PageHero from "../../components/marketing/PageHero.astro";
+import Reveal from "../../components/marketing/Reveal.astro";
+import { waUrl, WA_MESSAGES } from "../../components/binah/whatsapp";
+import { ICONS } from "../../components/modules/icons";
+import { sectors } from "../../data/sectors";
+import { absoluteUrl } from "../../lib/seo";
+import "../../styles/marketing.css";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Soluciones de Binah por sector",
+  url: absoluteUrl("/sectores"),
+  inLanguage: "es-CO",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: sectors.map(({ path, hero }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: hero.crumb,
+      url: absoluteUrl(path),
+    })),
+  },
+};
+---
+
+<Layout
+  title="Software de gestión por sector en Colombia — Binah"
+  description="Conoce cómo usar Binah en comercios, inmobiliarias, restaurantes, centros de salud y belleza, equipos de soporte y academias en Colombia."
+  canonicalPath="/sectores"
+  page="sectores"
+  navVariant="overlay"
+  structuredData={structuredData}
+>
+  <Nav />
+  <main class="hp">
+    <PageHero
+      crumb="Sectores"
+      eyebrow="Sectores · Colombia"
+      title="¿Cómo funciona Binah"
+      accent="en tu negocio?"
+      lead="Elige tu sector para ver qué pasa después del primer mensaje, quién se encarga de cada paso y qué ve tu equipo en Binah."
+      straddle={144}
+    >
+      <ul slot="straddle" class="sectors" aria-label="Soluciones por sector" data-nav-light>
+        {
+          sectors.map(({ path, icon, hero, summary, features }, index) => (
+            <li class="hp-reveal" style={`--d: ${(index % 3) * 70}ms`}>
+              <a class="sector hp-card" href={path} aria-labelledby={`sector-${index}`}>
+                <span class="glyph">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[icon]} />
+                </span>
+                <h2 id={`sector-${index}`}>{hero.crumb}</h2>
+                <p>{summary}</p>
+                <ul class="hp-checks">
+                  {features.items.map(({ title }) => <li>{title}</li>)}
+                </ul>
+                <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </PageHero>
+
+    <HomeCta
+      demoHref={waUrl(WA_MESSAGES.demo)}
+      eyebrow="Demo con tu equipo"
+      heading="¿Tu negocio combina varios sectores?"
+      lead="Cuéntanos cómo atiendes a un cliente, desde la primera pregunta hasta el cobro. En la demo te mostramos los módulos que usarías en cada paso."
+      secondaryLabel="Ver módulos"
+      secondaryHref="/modulos"
+    />
+  </main>
+  <Footer />
+  <Reveal />
+</Layout>
+
+<style>
+  .sectors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 clamp(80px, 9vw, 132px);
+  }
+  .sectors > li {
+    display: flex;
+  }
+  .sector {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 2.2vw, 32px);
+  }
+  .glyph {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: var(--hp-purple);
+    background: var(--hp-lavender);
+  }
+  .glyph svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+  .sector h2 {
+    margin: 22px 0 0;
+    font-size: clamp(22px, 1.9vw, 26px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .sector p {
+    margin: 12px 0 24px;
+    color: var(--hp-mute);
+    font-size: 15px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .sector .hp-checks {
+    margin-top: auto;
+    border-top: 1px solid var(--hp-line);
+    padding-block: 22px 28px;
+  }
+  .sector:hover .hp-arrow {
+    transform: translateX(3px);
+  }
+  @media (max-width: 1000px) {
+    .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .sectors { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

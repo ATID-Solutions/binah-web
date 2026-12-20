@@ -1,4 +1,5 @@
 import { ALL_MARKETING_PAGE_DETAILS } from "./marketing-pages";
+import { sectors } from "../data/sectors";
 
 export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL ?? "https://binah.co").replace(/\/$/, "");
 export const SITE_NAME = "Binah";
@@ -68,6 +69,8 @@ const baseMarketingPages = [
 ] as const;
 
 const generatedMarketingPages = [
+  { path: "/sectores", priority: "0.9", changefreq: "weekly" },
+  ...sectors.map(({ path }) => ({ path, priority: "0.8", changefreq: "weekly" })),
   {
     path: "/soluciones",
     priority: "0.9",
