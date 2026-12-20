@@ -1,8 +1,8 @@
 ---
-// Shared layout of the module pages (/modulo-*), in the home's design system:
+// Shared layout of module and sector pages, in the home's design system:
 // dark PageHero with the module's product shot, 01 capabilities, 02 dark panel
 // (agents, automations or AI), 03 flow to the rest of Binah, solutions, FAQ
-// and the closing CTA. Pages pass a ModuleContent object and their product
+// and the closing CTA. Pages pass their content and their product
 // shot in the `shot` slot:
 //
 //   <ModulePage content={content}><CrmShot slot="shot" /></ModulePage>
@@ -20,14 +20,19 @@ import { ALL_SEO_FEATURE_PAGES } from "../../lib/marketing-pages";
 import { absoluteUrl } from "../../lib/seo";
 import { ICONS } from "./icons";
 import type { ModuleContent } from "./types";
+import type { SectorContent } from "../../data/sectors/types";
 import "../../styles/marketing.css";
 
 interface Props {
-  content: ModuleContent;
+  content: ModuleContent | SectorContent;
 }
 
 const { content: c } = Astro.props;
 const demoHref = waUrl(c.demoMessage);
+const isSector = "example" in c;
+const parent = isSector
+  ? { label: "Sectores", href: "/sectores" }
+  : { label: "Módulos", href: "/modulos" };
 
 // Short names for the module chips in the flow.
 const shortName: Record<ModuleId, string> = {
@@ -43,12 +48,15 @@ const shortName: Record<ModuleId, string> = {
   reportes: "Reportes",
 };
 const moduleHref = (id: ModuleId) => BINAH_MODULES.find((m) => m.id === id)?.href ?? "/modulos";
+const faqLead = isSector
+  ? c.faqLead
+  : `Lo que más nos preguntan sobre ${c.id === "crm" ? "el CRM y los agentes" : `el módulo de ${shortName[c.id]}`}.`;
 
 const solutions = c.solutions.slugs
   ? c.solutions.slugs
       .map((slug) => ALL_SEO_FEATURE_PAGES.find((page) => page.slug === slug))
       .filter((page): page is (typeof ALL_SEO_FEATURE_PAGES)[number] => Boolean(page))
-  : ALL_SEO_FEATURE_PAGES.filter((page) => page.moduleId === c.id);
+  : ALL_SEO_FEATURE_PAGES.filter((page) => !isSector && page.moduleId === c.id);
 
 // Desktop: up to five cards in one row, otherwise rows of three. Tablets:
 // rows of three, or two when that leaves no card alone on its row.
@@ -61,6 +69,20 @@ const solutionCols = solutions.length === 2 || solutions.length === 4 ? 2 : 3;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { label: "Inicio", href: "/" },
+      parent,
+      { label: c.hero.crumb, href: c.path },
+    ].map(({ label, href }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: label,
+      item: absoluteUrl(href),
+    })),
+  },
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -87,7 +109,7 @@ const structuredData = [
 <Layout
   title={c.seo.title}
   description={c.seo.description}
-  page="modulos"
+  page={isSector ? "sectores" : "modulos"}
   canonicalPath={c.path}
   navVariant="overlay"
   structuredData={structuredData}
@@ -96,7 +118,7 @@ const structuredData = [
   <main class="hp">
     <PageHero
       crumb={c.hero.crumb}
-      parent={{ label: "Módulos", href: "/modulos" }}
+      parent={parent}
       eyebrow={c.hero.eyebrow}
       title={c.hero.title}
       accent={c.hero.accent}
@@ -385,7 +407,7 @@ const structuredData = [
         <div class="mp-faq-head hp-reveal">
           <span class="hp-eyebrow">FAQ</span>
           <h2 class="hp-h2" id="mp-faq-title">Preguntas frecuentes.</h2>
-          <p class="hp-lead">Lo que más nos preguntan sobre {shortName[c.id] === "CRM" ? "el CRM y los agentes" : `el módulo de ${shortName[c.id]}`}.</p>
+          <p class="hp-lead">{faqLead}</p>
         </div>
         <div class="mp-faq-list hp-reveal">
           {

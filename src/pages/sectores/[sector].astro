@@ -1,0 +1,25 @@
+---
+import ModulePage from "../../components/modules/ModulePage.astro";
+import SectorShot from "../../components/sectors/SectorShot.astro";
+import { sectors } from "../../data/sectors";
+import type { SectorContent } from "../../data/sectors/types";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return sectors.map((sector) => ({
+    params: { sector: sector.path.slice("/sectores/".length) },
+    props: { sector },
+  }));
+}
+
+interface Props {
+  sector: SectorContent;
+}
+
+const { sector } = Astro.props;
+---
+
+<ModulePage content={sector}>
+  <SectorShot slot="shot" example={sector.example} icon={sector.icon} />
+</ModulePage>
