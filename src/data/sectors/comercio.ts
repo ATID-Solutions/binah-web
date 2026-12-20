@@ -7,7 +7,7 @@ export const comercio: SectorContent = {
   seo: {
     title: "Software para comercios y mayoristas en Colombia — Binah",
     description:
-      "Cotiza por WhatsApp, reserva inventario por bodega y prepara despachos. Conecta ventas mayoristas y al detal con pagos y facturación electrónica DIAN.",
+      "Cotiza pedidos, reserva inventario por bodega y prepara despachos. Conecta ventas mayoristas y al detal con pagos y facturación electrónica DIAN.",
   },
   demoMessage: "Hola, quiero una demo de Binah para cotizar pedidos y manejar inventario y despachos.",
   hero: {
@@ -15,15 +15,20 @@ export const comercio: SectorContent = {
     eyebrow: "Ventas · Colombia",
     title: "Software para comercios",
     accent: "y mayoristas.",
-    lead: "Antes de prometer una entrega por WhatsApp, consulta cuántas unidades quedan en bodega. Arma la cotización, confirma el pedido y sigue el despacho hasta que lo reciba tu cliente.",
+    lead: "Antes de prometer una entrega, consulta cuántas unidades quedan en bodega. Arma la cotización, confirma el pedido y sigue el despacho hasta que lo reciba tu cliente.",
   },
   example: {
     contact: "Felipe Peña",
-    messages: [
-      "Necesito 60 termos de 750 ml para la tienda de Cartagena. ¿Tienen suficientes?",
-      "Sí, Felipe. Tenemos 40 negros y 20 verdes en Barranquilla. ¿Te sirven así?",
-      "Perfecto, mándame el enlace para pagar.",
-      "Te lo acabo de enviar. Ya reservé los 60 termos de tu pedido.",
+    url: "app.binah.co/ventas/pedidos",
+    label: "Venta mayorista",
+    activity: [
+      { icon: "receipt", title: "Cotización aprobada", detail: "60 termos de 750 ml para la tienda de Cartagena." },
+      {
+        icon: "warehouse",
+        title: "Reserva en Barranquilla",
+        detail: "40 negros y 20 verdes separados para este pedido.",
+      },
+      { icon: "link", title: "Enlace de pago enviado", detail: "Felipe recibió el cobro en su correo de compras." },
     ],
     title: "Pedido #4821",
     status: "Inventario reservado",
@@ -38,7 +43,7 @@ export const comercio: SectorContent = {
     label: "Venta mayorista",
     title: "¿Cuántas unidades",
     soft: "puedes entregar hoy?",
-    lead: "Cuando el mostrador y los vendedores por WhatsApp comparten mercancía, importa distinguir las unidades que ves en el estante de las que ya están comprometidas.",
+    lead: "Cuando el mostrador y la tienda en línea comparten mercancía, importa distinguir las unidades que ves en el estante de las que ya están comprometidas.",
     items: [
       {
         icon: { icon: "barcode" },

@@ -7,7 +7,7 @@ export const educacion: SectorContent = {
   seo: {
     title: "CRM para academias, inscripciones y membresías — Binah",
     description:
-      "Gestiona admisiones, matrículas y renovaciones en Colombia. Conecta formularios, seguimiento por WhatsApp, clases de prueba y pagos en el CRM de Binah.",
+      "Gestiona admisiones, matrículas y renovaciones en Colombia. Conecta formularios, clases de prueba, seguimiento de aspirantes y pagos en el CRM de Binah.",
   },
   demoMessage: "Hola, quiero conocer Binah para organizar inscripciones, pagos y renovaciones en mi academia.",
   hero: {
@@ -19,11 +19,24 @@ export const educacion: SectorContent = {
   },
   example: {
     contact: "Paula Vélez",
-    messages: [
-      "Llené el formulario para inglés. ¿Tienen grupo para principiantes los sábados?",
-      "Sí, Paula. El grupo de las 9 a. m. tiene clase de prueba esta semana.",
-      "¡Me sirve! ¿Puedo asistir?",
-      "Te agendé para este sábado. Al terminar te cuento cómo hacer la matrícula.",
+    url: "app.binah.co/oportunidades",
+    label: "Proceso de admisión",
+    activity: [
+      {
+        icon: "checklist",
+        title: "Formulario recibido",
+        detail: "Paula busca un curso de inglés para principiantes los sábados.",
+      },
+      {
+        icon: "user",
+        title: "Contacto con admisiones",
+        detail: "Carolina llamó a Paula para contarle cómo funciona el curso.",
+      },
+      {
+        icon: "calendar",
+        title: "Asistencia confirmada",
+        detail: "La clase de prueba quedó reservada para este sábado.",
+      },
     ],
     title: "Inglés · Nivel A1",
     status: "Clase de prueba agendada",

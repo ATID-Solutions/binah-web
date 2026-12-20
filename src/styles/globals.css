@@ -2240,6 +2240,15 @@ body[data-page="index"] .binah-section { border-top: 0; }
 
 }
 
+/* Keep all six links and both actions in reach on shorter phones. */
+@media (max-width: 960px) and (max-height: 800px) {
+  .nav-menu-panel { gap: 3dvh; }
+  .nav-menu-links a {
+    font-size: clamp(30px, 5dvh, 40px);
+    padding-block: clamp(10px, 5dvh - 16px, 22px);
+  }
+}
+
 /* Public legal documents and first-party SMS enrollment */
 .legal-page,
 .sms-page {

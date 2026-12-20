@@ -3,11 +3,11 @@ import type { SectorContent } from "./types";
 export const salud: SectorContent = {
   path: "/sectores/salud-y-belleza",
   icon: "calendar",
-  summary: "Agenda citas por WhatsApp y coordina la disponibilidad de profesionales, salas y equipos.",
+  summary: "Coordina las citas de cada profesional con la disponibilidad de las salas y los equipos.",
   seo: {
     title: "Agenda de citas para salud y belleza en Colombia — Binah",
     description:
-      "Gestiona citas por WhatsApp en consultorios, centros de estética y salones de belleza. Coordina profesionales, cabinas, confirmaciones y cambios de hora.",
+      "Gestiona citas en consultorios, centros de estética y salones de belleza. Coordina profesionales, cabinas y reservas por Instagram y WhatsApp.",
   },
   demoMessage: "Hola, quiero conocer la agenda de Binah para coordinar citas, profesionales y espacios.",
   hero: {
@@ -15,10 +15,11 @@ export const salud: SectorContent = {
     eyebrow: "Agenda · Colombia",
     title: "Agenda de citas para",
     accent: "salud y belleza.",
-    lead: "Una hora libre en el calendario de la profesional sirve de poco si la cabina está ocupada. Revisa ambos horarios en Binah y confirma la cita por WhatsApp.",
+    lead: "Una hora libre en el calendario de la profesional sirve de poco si la cabina está ocupada. Revisa ambos horarios en Binah antes de confirmar la cita.",
   },
   example: {
     contact: "María Vega",
+    channel: "instagram",
     messages: [
       "¿Tienen espacio para una limpieza facial el viernes en la tarde?",
       "María, tengo una hora libre con Sofía a las 3 o a las 5 p. m.",
@@ -118,7 +119,7 @@ export const salud: SectorContent = {
     ],
   },
   solutions: {
-    title: "Reservas y atención por WhatsApp.",
+    title: "Reservas y atención al cliente.",
     lead: "Explora el trabajo del agente de reservas y las herramientas del equipo de recepción.",
     slugs: ["agente-ia-reservas-citas-whatsapp", "crm-negocios-servicios-agenda-whatsapp"],
   },

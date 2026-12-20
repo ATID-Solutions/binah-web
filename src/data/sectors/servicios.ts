@@ -5,9 +5,9 @@ export const servicios: SectorContent = {
   icon: "ticket",
   summary: "Convierte solicitudes de servicio en tickets con prioridad, responsable y fecha de respuesta.",
   seo: {
-    title: "Software de tickets y soporte por WhatsApp — Binah Colombia",
+    title: "Software de tickets y soporte al cliente en Colombia — Binah",
     description:
-      "Gestiona solicitudes de servicio y soporte por WhatsApp. Asigna tickets, controla tiempos de respuesta y coordina tareas y visitas técnicas con Binah.",
+      "Gestiona solicitudes de soporte por correo, llamadas y WhatsApp. Asigna tickets, controla tiempos de respuesta y coordina visitas técnicas con Binah.",
   },
   demoMessage: "Hola, quiero ver cómo usar Binah para gestionar tickets, tiempos de respuesta y visitas técnicas.",
   hero: {
@@ -15,15 +15,28 @@ export const servicios: SectorContent = {
     eyebrow: "Atención al cliente · Colombia",
     title: "Software de tickets para",
     accent: "servicios y soporte.",
-    lead: "El cliente reporta una falla por WhatsApp. Tu equipo abre un ticket, asigna a quien lo va a resolver y puede decirle al cliente cuándo recibirá la próxima respuesta.",
+    lead: "Una falla puede llegar por correo, chat o teléfono. Reúne los detalles en un ticket, asigna un técnico y dile al cliente cuándo recibirá la próxima respuesta.",
   },
   example: {
     contact: "Andrea Silva",
-    messages: [
-      "La impresora de la sede centro dejó de funcionar. ¿Pueden revisarla hoy?",
-      "Claro, Andrea. Abrí el caso 318. ¿La pantalla muestra algún error?",
-      "Dice que hay un atasco, pero ya revisamos el papel.",
-      "Voy a coordinar la visita con el técnico. Te confirmo el horario antes de las 11.",
+    url: "app.binah.co/soporte/tickets",
+    label: "Historial de atención",
+    activity: [
+      {
+        icon: "mail",
+        title: "Correo recibido · 8:40 a. m.",
+        detail: "Andrea reportó una falla en la impresora de la sede centro.",
+      },
+      {
+        icon: "ticket",
+        title: "Caso abierto · 8:45 a. m.",
+        detail: "El equipo de soporte registró un atasco de papel.",
+      },
+      {
+        icon: "user",
+        title: "Asignación · 9:10 a. m.",
+        detail: "David Gil queda a cargo de coordinar la visita técnica.",
+      },
     ],
     title: "Ticket #318",
     status: "Técnico asignado",
@@ -58,7 +71,7 @@ export const servicios: SectorContent = {
     ],
   },
   highlight: {
-    label: "Atención por WhatsApp",
+    label: "Canales de atención",
     title: "Qué resolver en el chat y qué escalar.",
     lead: "Una misma bandeja recibe preguntas frecuentes y problemas que necesitan trabajo en campo. El equipo decide cómo atender cada solicitud.",
     cards: [
@@ -126,7 +139,7 @@ export const servicios: SectorContent = {
   faqLead: "Cómo repartir el trabajo entre la mesa de ayuda y el equipo que presta el servicio.",
   faqs: [
     {
-      q: "¿Cuándo conviene abrir un ticket desde WhatsApp?",
+      q: "¿Cuándo conviene convertir una conversación en un ticket?",
       a: "Cuando la respuesta queda pendiente, interviene otra persona o hay un compromiso de tiempo. El ticket permite seguir el caso aunque el cliente deje de escribir o cambie el asesor.",
     },
     {

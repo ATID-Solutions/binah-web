@@ -3,11 +3,11 @@ import type { SectorContent } from "./types";
 export const inmobiliarias: SectorContent = {
   path: "/sectores/inmobiliarias",
   icon: "building",
-  summary: "Sigue cada consulta por inmueble, desde el primer WhatsApp hasta la visita con el asesor.",
+  summary: "Sigue cada consulta por inmueble, desde la primera pregunta hasta la visita con el asesor.",
   seo: {
-    title: "CRM inmobiliario para WhatsApp y visitas en Colombia — Binah",
+    title: "CRM inmobiliario para arriendos y ventas en Colombia — Binah",
     description:
-      "Organiza interesados, inmuebles y visitas en un CRM inmobiliario. Asigna cada oportunidad a un asesor y sigue las consultas que llegan por WhatsApp.",
+      "Organiza interesados, inmuebles y visitas en un CRM inmobiliario. Asigna cada oportunidad a un asesor y retoma las consultas por chat o teléfono.",
   },
   demoMessage: "Hola, quiero ver cómo gestionar interesados, inmuebles y visitas en una demo de Binah.",
   hero: {
@@ -19,6 +19,7 @@ export const inmobiliarias: SectorContent = {
   },
   example: {
     contact: "Laura Díaz",
+    channel: "whatsapp",
     messages: [
       "¿Sigue disponible el apartamento 804 de Alto Prado?",
       "Sí, Laura. Es el de dos habitaciones con balcón. ¿Quieres conocerlo el sábado?",
@@ -43,7 +44,7 @@ export const inmobiliarias: SectorContent = {
       {
         icon: { icon: "building" },
         title: "Inventario de inmuebles",
-        body: "Consulta la ficha, el código, el precio y las características de la propiedad antes de responder por WhatsApp.",
+        body: "Consulta la ficha, el código, el precio y las características de la propiedad antes de responderle al interesado.",
       },
       {
         icon: { icon: "kanban" },
@@ -82,7 +83,7 @@ export const inmobiliarias: SectorContent = {
           type: "rows",
           title: "Búsqueda de vivienda",
           rows: [
-            { label: "Presupuesto máximo", value: "$420 millones", tone: "purple" },
+            { label: "Presupuesto", value: "$420 millones", tone: "purple" },
             { label: "Habitaciones", value: "3" },
             { label: "Zona", value: "Riomar", tone: "blue" },
           ],
@@ -108,7 +109,7 @@ export const inmobiliarias: SectorContent = {
       },
       {
         title: "Confirma la visita",
-        body: "Reserva el espacio con el asesor y envía la hora y el punto de encuentro por WhatsApp.",
+        body: "Reserva el espacio con el asesor y comparte la hora y el punto de encuentro.",
         modules: ["operaciones"],
       },
       {
@@ -145,6 +146,6 @@ export const inmobiliarias: SectorContent = {
   cta: {
     eyebrow: "Binah para inmobiliarias",
     heading: "Veamos cómo agendarías la próxima visita.",
-    lead: "Elige un inmueble de tu portafolio. En la demo seguimos una consulta por WhatsApp hasta que el asesor confirma el recorrido y registra el resultado.",
+    lead: "Elige un inmueble de tu portafolio. En la demo seguimos una consulta hasta que el asesor confirma el recorrido y registra el resultado.",
   },
 };

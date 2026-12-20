@@ -3,22 +3,23 @@ import type { SectorContent } from "./types";
 export const restaurantes: SectorContent = {
   path: "/sectores/restaurantes",
   icon: "dining",
-  summary: "Publica tu menú digital y recibe pedidos a domicilio y solicitudes de reserva por WhatsApp.",
+  summary: "Publica tu menú digital, recibe pedidos a domicilio y coordina las reservas del salón.",
   seo: {
-    title: "Menú digital y pedidos por WhatsApp para restaurantes — Binah",
+    title: "Menú digital y domicilios para restaurantes en Colombia — Binah",
     description:
-      "Publica la carta de tu restaurante, recibe pedidos por WhatsApp y calcula el domicilio por sede. Organiza pagos y reservas en Colombia con Binah.",
+      "Publica la carta de tu restaurante, recibe pedidos y calcula la tarifa del domicilio por sede. Organiza pagos y reservas en Colombia con Binah.",
   },
-  demoMessage: "Hola, quiero una demo del menú digital, los pedidos por WhatsApp y las reservas para mi restaurante.",
+  demoMessage: "Hola, quiero una demo del menú digital, los domicilios y las reservas para mi restaurante.",
   hero: {
     crumb: "Restaurantes",
     eyebrow: "Domicilios · Colombia",
-    title: "Menú digital y pedidos por WhatsApp",
+    title: "Menú digital y domicilios",
     accent: "para restaurantes.",
-    lead: "Tu cliente elige los platos en la carta y envía el pedido a WhatsApp. Tu equipo revisa la dirección, suma el domicilio y confirma el total antes de pasar el pedido a cocina.",
+    lead: "Tu cliente elige los platos en la carta y te envía el pedido. Tu equipo revisa la dirección, suma el domicilio y confirma el total antes de pasar el pedido a cocina.",
   },
   example: {
     contact: "Daniel Soto",
+    channel: "whatsapp",
     messages: [
       "Hola, quiero dos bowls de pollo y dos limonadas a domicilio.",
       "¡Hola, Daniel! ¿Me compartes tu ubicación para calcular el envío?",
@@ -45,9 +46,9 @@ export const restaurantes: SectorContent = {
         body: "Organiza entradas, platos fuertes, bebidas y postres con sus fotos y precios en pesos colombianos.",
       },
       {
-        icon: { channel: "whatsapp" },
-        title: "Pedidos por WhatsApp",
-        body: "Con los pedidos habilitados, el cliente selecciona platos y cantidades y envía la lista al WhatsApp del restaurante.",
+        icon: { icon: "cart" },
+        title: "Pedidos desde la carta",
+        body: "El cliente abre la carta desde Instagram o el enlace de tu negocio, selecciona los platos y envía la lista por WhatsApp.",
       },
       {
         icon: { icon: "pin" },
@@ -130,7 +131,7 @@ export const restaurantes: SectorContent = {
     },
     {
       q: "¿El pedido queda confirmado al enviarlo desde la carta?",
-      a: "El cliente envía su selección por WhatsApp. Tu equipo revisa la disponibilidad de los platos y las condiciones de entrega antes de confirmar la venta.",
+      a: "El mensaje del cliente indica qué quiere pedir. Tu equipo revisa la disponibilidad de los platos y las condiciones de entrega antes de confirmar la venta.",
     },
     {
       q: "¿Puedo cobrar distintos valores de domicilio según la distancia?",

@@ -7,24 +7,41 @@ import type { SectorContent } from "../../data/sectors/types";
 type Props = Pick<SectorContent, "example" | "icon">;
 const { example, icon } = Astro.props;
 const initials = example.contact.split(" ").map((word) => word[0]).join("");
+const isChat = "channel" in example;
+const label = isChat ? (example.channel === "instagram" ? "Instagram" : "WhatsApp") : example.label;
+const context = isChat ? example.messages[0] : example.activity.map((item) => item.title).join(", ");
 ---
 
 <AppWindow
-  url="app.binah.co/crm/inbox"
-  label={`Ejemplo de atención por WhatsApp. ${example.messages[0]} ${example.messages[3]} ${example.title} · ${example.status}. Siguiente paso: ${example.next}.`}
+  url={isChat ? "app.binah.co/crm/inbox" : example.url}
+  label={`Ejemplo de ${label}. ${context} ${example.title} · ${example.status}. Siguiente paso: ${example.next}.`}
 >
   <div class="example">
-    <div class="chat">
+    <div>
       <div class="contact">
         <span class="avatar">{initials}</span>
         <div>
           <strong>{example.contact}</strong>
-          <span class="channel"><ChannelIcon name="whatsapp" size={15} /> WhatsApp</span>
+          <span class="channel">{isChat && <ChannelIcon name={example.channel} size={15} />} {label}</span>
         </div>
       </div>
-      <div class="messages">
-        {example.messages.map((message) => <p>{message}</p>)}
-      </div>
+      {isChat ? (
+        <div class="messages">
+          {example.messages.map((message) => <p>{message}</p>)}
+        </div>
+      ) : (
+        <ol class="activity">
+          {example.activity.map((item) => (
+            <li>
+              <span class="glyph"><svg viewBox="0 0 24 24" set:html={ICONS[item.icon]} /></span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
     <div class="record">
       <div class="record-head">
@@ -96,6 +113,33 @@ const initials = example.contact.split(" ").map((word) => word[0]).join("");
     background: var(--hp-purple);
     border-radius: 16px 16px 4px 16px;
     box-shadow: 0 8px 20px -12px var(--hp-purple);
+  }
+  .activity {
+    list-style: none;
+    padding: 0 clamp(20px, 2.5vw, 36px);
+    margin: 0;
+  }
+  .activity li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: clamp(18px, 2vw, 26px);
+  }
+  .activity li + li {
+    border-top: 1px solid var(--hp-line);
+  }
+  .activity .glyph {
+    background: var(--hp-alt);
+    color: var(--hp-body);
+  }
+  .activity li:last-child .glyph {
+    background: #def7eb;
+    color: #146444;
+  }
+  .activity p {
+    margin: 4px 0 0;
+    color: var(--hp-mute);
+    text-wrap: pretty;
   }
   .record {
     display: flex;
@@ -173,6 +217,8 @@ const initials = example.contact.split(" ").map((word) => word[0]).join("");
     .example { grid-template-columns: minmax(0, 1fr); font-size: 13px; }
     .contact, .record, .messages { padding: 16px; }
     .messages p { max-width: 90%; }
+    .activity { padding: 0 16px; }
+    .activity li { gap: 12px; }
     .record { border-left: 0; border-top: 1px solid var(--hp-line); }
     .record-head { font-size: 16px; }
     dl { margin: 8px 0 12px; }

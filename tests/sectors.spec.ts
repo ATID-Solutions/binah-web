@@ -63,7 +63,9 @@ test("sector content, structured data and links work without JavaScript", async 
     headings.add(await page.locator("h1").innerText());
 
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
-    expect(schema).toContainEqual(expect.objectContaining({ "@type": "SoftwareApplication", url }));
+    const app = schema.find((entry: Record<string, unknown>) => entry["@type"] === "SoftwareApplication");
+    expect(app.url).toBe(url);
+    expect(app.name.match(/Binah/g)).toHaveLength(1);
     const trail = schema.find((entry: Record<string, unknown>) => entry["@type"] === "BreadcrumbList");
     expect(trail.itemListElement.map((item: { item: string }) => item.item)).toEqual([
       origin + "/",
@@ -97,23 +99,31 @@ test("sector content, structured data and links work without JavaScript", async 
 
 test("sector pages fit narrow phones, tablets and desktop screens", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/sectores", ...paths]) {
-    await page.goto(path);
-    for (const width of [320, 768, 1440]) {
-      await page.setViewportSize({ width, height: 850 });
-      const overflow = await page
-        .locator("main, main h1, main h2, main h3, main figure, main summary, .nav-inner")
-        .evaluateAll((nodes) => nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.tagName));
-      expect(overflow, `${path} at ${width}px`).toEqual([]);
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const path of ["/sectores", ...paths]) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const content = page.locator("main, main h1, main h2, main h3, main figure, main summary, .nav-inner");
+      await expect
+        .poll(
+          () =>
+            content.evaluateAll((nodes) =>
+              nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.tagName),
+            ),
+          { message: `${path} at ${width}px` },
+        )
+        .toEqual([]);
     }
   }
 });
 
 test("the mobile menu, sector links and FAQ work through client navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/soluciones");
   await page.locator("[data-menu-toggle]").click();
+  await expect(page.locator(".nav-menu-actions .btn-primary")).toBeInViewport({ ratio: 1 });
   await page.locator('[data-menu-link][href="/sectores"]').click();
   await page.locator('main a[href="/sectores/inmobiliarias"]').click();
   await expect(page.locator("h1")).toContainText("CRM inmobiliario");
