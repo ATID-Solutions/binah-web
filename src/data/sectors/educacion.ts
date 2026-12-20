@@ -19,7 +19,7 @@ export const educacion: SectorContent = {
   },
   example: {
     contact: "Paula Vélez",
-    url: "app.binah.co/oportunidades",
+    url: "app.binah.co/crm/oportunidades",
     label: "Proceso de admisión",
     activity: [
       {

@@ -9,12 +9,14 @@ const { example, icon } = Astro.props;
 const initials = example.contact.split(" ").map((word) => word[0]).join("");
 const isChat = "channel" in example;
 const label = isChat ? (example.channel === "instagram" ? "Instagram" : "WhatsApp") : example.label;
-const context = isChat ? example.messages[0] : example.activity.map((item) => item.title).join(", ");
+const context = isChat
+  ? `Conversación por ${label}. ${example.messages[0]} ${example.messages[3]}`
+  : `${label}. ${example.activity.map((item) => item.detail).join(" ")}`;
 ---
 
 <AppWindow
   url={isChat ? "app.binah.co/crm/inbox" : example.url}
-  label={`Ejemplo de ${label}. ${context} ${example.title} · ${example.status}. Siguiente paso: ${example.next}.`}
+  label={`Ejemplo ilustrativo. ${context} ${example.title}. ${example.status}. ${example.next}.`}
 >
   <div class="example">
     <div>
@@ -22,7 +24,7 @@ const context = isChat ? example.messages[0] : example.activity.map((item) => it
         <span class="avatar">{initials}</span>
         <div>
           <strong>{example.contact}</strong>
-          <span class="channel">{isChat && <ChannelIcon name={example.channel} size={15} />} {label}</span>
+          <span class="channel">{isChat && <ChannelIcon name={example.channel} size={15} />}{label}</span>
         </div>
       </div>
       {isChat ? (
