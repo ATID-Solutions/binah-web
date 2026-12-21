@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import panorama from "../../assets/sectores/sectores-hero.jpg";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/binah/Nav.astro";
 import Footer from "../../components/binah/Footer.astro";
@@ -6,10 +8,12 @@ import HomeCta from "../../components/home/HomeCta.astro";
 import PageHero from "../../components/marketing/PageHero.astro";
 import Reveal from "../../components/marketing/Reveal.astro";
 import { waUrl, WA_MESSAGES } from "../../components/binah/whatsapp";
-import { ICONS } from "../../components/modules/icons";
+import { getSectorPhotos } from "../../components/sectors/photos";
 import { sectors } from "../../data/sectors";
 import { absoluteUrl } from "../../lib/seo";
 import "../../styles/marketing.css";
+
+export const prerender = true;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -33,6 +37,7 @@ const structuredData = {
   title="Software de gestión por sector en Colombia — Binah"
   description="Conoce cómo usar Binah en comercios, inmobiliarias, restaurantes, centros de salud y belleza, equipos de soporte y academias en Colombia."
   canonicalPath="/sectores"
+  ogImage={panorama.src}
   page="sectores"
   navVariant="overlay"
   structuredData={structuredData}
@@ -44,23 +49,30 @@ const structuredData = {
       eyebrow="Sectores · Colombia"
       title="¿Cómo funciona Binah"
       accent="en tu negocio?"
+      background={panorama}
       lead="Elige tu sector para ver qué pasa después del primer mensaje, quién se encarga de cada paso y qué ve tu equipo en Binah."
       straddle={144}
     >
       <ul slot="straddle" class="sectors" aria-label="Soluciones por sector" data-nav-light>
         {
-          sectors.map(({ path, icon, hero, summary, features }, index) => (
+          sectors.map(({ path, cardAlt, hero, summary, features }, index) => (
             <li class="hp-reveal" style={`--d: ${(index % 3) * 70}ms`}>
               <a class="sector hp-card" href={path} aria-labelledby={`sector-${index}`}>
-                <span class="glyph">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[icon]} />
-                </span>
-                <h2 id={`sector-${index}`}>{hero.crumb}</h2>
-                <p>{summary}</p>
-                <ul class="hp-checks">
-                  {features.items.map(({ title }) => <li>{title}</li>)}
-                </ul>
-                <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
+                <Image
+                  class="sector-photo"
+                  src={getSectorPhotos(path).card}
+                  alt={cardAlt}
+                  widths={[416, 640, 832, 1200]}
+                  sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px"
+                />
+                <div class="sector-body">
+                  <h2 id={`sector-${index}`}>{hero.crumb}</h2>
+                  <p>{summary}</p>
+                  <ul class="hp-checks">
+                    {features.items.map(({ title }) => <li>{title}</li>)}
+                  </ul>
+                  <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
+                </div>
               </a>
             </li>
           ))
@@ -93,31 +105,24 @@ const structuredData = {
   .sectors > li {
     display: flex;
   }
-  .sector {
+  .sector,
+  .sector-body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: clamp(22px, 2.2vw, 32px);
   }
-  .glyph {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    color: var(--hp-purple);
-    background: var(--hp-lavender);
+  .sector {
+    overflow: hidden;
   }
-  .glyph svg {
-    width: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
+  .sector-photo {
+    width: 100%;
+    height: auto;
+  }
+  .sector-body {
+    padding: clamp(22px, 2.2vw, 30px);
   }
   .sector h2 {
-    margin: 22px 0 0;
+    margin: 0;
     font-size: clamp(22px, 1.9vw, 26px);
     font-weight: 600;
     line-height: 1.16;

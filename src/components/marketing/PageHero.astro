@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 // Dark hero for the marketing pages (módulos, soluciones, precios,
 // nosotros). It runs full-bleed under the integrated nav, so the page must
 // use <Layout navVariant="overlay"> and sit inside <main class="hp">.
@@ -19,6 +22,8 @@ interface Props {
   /** Part of the title shown with the lavender gradient, after `title`. */
   accent?: string;
   lead: string;
+  background?: ImageMetadata;
+  backgroundFocus?: string;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;
@@ -34,6 +39,8 @@ const {
   title,
   accent,
   lead,
+  background,
+  backgroundFocus = "50%",
   primaryLabel,
   primaryHref,
   secondaryLabel,
@@ -45,14 +52,30 @@ const hasStraddle = Astro.slots.has("straddle");
 ---
 
 <section
-  class:list={["ph", hasStraddle && "ph--straddle"]}
+  class:list={["ph", hasStraddle && "ph--straddle", background && "ph--photo"]}
   aria-labelledby="ph-title"
   style={`--ph-straddle: ${hasStraddle ? straddle : 0}px`}
 >
   <div class="ph-dark">
     <div class="ph-panel" aria-hidden="true" data-nav-dark>
-      <div class="hp-glow ph-glow-a"></div>
-      <div class="hp-glow ph-glow-b"></div>
+      {
+        background ? (
+          <Image
+            class="ph-photo"
+            src={background}
+            alt=""
+            widths={[768, 1088, 1440, 1792]}
+            sizes="100vw"
+            priority
+            style={{ objectPosition: `${backgroundFocus} 42%` }}
+          />
+        ) : (
+          <>
+            <div class="hp-glow ph-glow-a"></div>
+            <div class="hp-glow ph-glow-b"></div>
+          </>
+        )
+      }
     </div>
 
     <div class="container-binah ph-inner">
@@ -150,7 +173,29 @@ const hasStraddle = Astro.slots.has("straddle");
     border-radius: 0 0 var(--hp-radius-lg) var(--hp-radius-lg);
     background: var(--hp-charcoal);
   }
-  .ph-panel::before {
+  .ph--photo .ph-dark {
+    --hp-on-dark-mute: #e1e1e5;
+    --hp-purple-light: #bcb3ff;
+  }
+  .ph-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ph--photo .ph-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 12, 22, 0.84), transparent 35%, transparent 70%, rgba(10, 12, 22, 0.54)),
+      radial-gradient(
+        ellipse 58% 88% at 50% 48%,
+        rgba(10, 12, 22, 0.83) 12%,
+        rgba(10, 12, 22, 0.68) 48%,
+        rgba(10, 12, 22, 0.24)
+      );
+  }
+  .ph:not(.ph--photo) .ph-panel::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -251,6 +296,11 @@ const hasStraddle = Astro.slots.has("straddle");
   }
 
 
+  @media (max-width: 960px) {
+    .ph--photo .ph-panel::after {
+      background: linear-gradient(180deg, rgba(10, 12, 22, 0.8), rgba(10, 12, 22, 0.65) 70%, rgba(10, 12, 22, 0.38));
+    }
+  }
   @media (max-width: 760px) {
     .ph-panel {
       border-radius: 0 0 22px 22px;

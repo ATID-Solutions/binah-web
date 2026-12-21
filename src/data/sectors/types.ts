@@ -14,6 +14,9 @@ type ExamplePanel =
 export interface SectorContent extends Omit<ModuleContent, "id" | "path" | "solutions"> {
   path: `/sectores/${string}`;
   icon: IconName;
+  cardAlt: string;
+  /** Horizontal focus of the background when cropped on narrow screens. */
+  heroFocus?: `${number}%`;
   summary: string;
   faqLead: string;
   solutions: Required<ModuleContent["solutions"]>;

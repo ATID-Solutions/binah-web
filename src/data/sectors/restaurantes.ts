@@ -3,6 +3,8 @@ import type { SectorContent } from "./types";
 export const restaurantes: SectorContent = {
   path: "/sectores/restaurantes",
   icon: "dining",
+  cardAlt: "Un chef termina de preparar un plato en la cocina del restaurante.",
+  heroFocus: "22%",
   summary: "Publica tu menú digital, recibe pedidos a domicilio y coordina las reservas del salón.",
   seo: {
     title: "Menú digital y domicilios para restaurantes en Colombia — Binah",
