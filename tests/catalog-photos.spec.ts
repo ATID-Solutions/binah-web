@@ -66,6 +66,27 @@ for (const { directory, paths } of catalogs) {
   });
 }
 
+test("home and sectors use their own landmarks and link previews", async ({ page, request }) => {
+  await page.goto("/");
+  const hero = page.locator(".hh-ventana img");
+  expect(await checkImage(hero)).toContain("ventana-al-mundo");
+  await expect(hero).toHaveAttribute("alt", "");
+  await expect(hero).toHaveAttribute("fetchpriority", "high");
+  const preview = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
+  expect(preview).toContain("ventana-al-mundo");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);
+  expect((await request.get(new URL(preview).pathname)).status()).toBe(200);
+  await expect(page.locator(".hh-tools [data-marquee]")).toBeVisible();
+  await expect(page.locator(".hh-clients [data-marquee]")).toBeVisible();
+  await expect(page.locator(".hh")).not.toContainText("Ejemplo ilustrativo");
+  await expect(page.locator(".hh")).not.toContainText("app.binah.co/ventas");
+
+  await page.goto("/sectores");
+  await expect(page.locator(".ph-location")).toContainText("Plaza Botero, Medellín");
+  await expect(page.locator(".ph-photo")).toHaveAttribute("src", /plaza-botero/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /plaza-botero/);
+});
+
 test("home and module cards fit phones, tablets and desktop", async ({ page }) => {
   for (const width of [320, 768, 1080, 1440]) {
     await page.setViewportSize({ width, height: 850 });
@@ -75,6 +96,12 @@ test("home and module cards fit phones, tablets and desktop", async ({ page }) =
     ] as const) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      if (route === "/") {
+        const overflow = await page.locator(".hh-inner, .hh-copy, .hh h1, .hh-clients").evaluateAll((nodes) =>
+          nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className),
+        );
+        expect(overflow, `Home hero at ${width}px`).toEqual([]);
+      }
       const photos = page.locator(root + " .catalog-photo");
       await expect(photos).toHaveCount(count);
       if (route === "/" && width === 320) {
