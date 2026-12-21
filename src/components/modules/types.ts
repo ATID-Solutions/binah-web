@@ -1,6 +1,7 @@
 // Content model for the module pages (/modulo-*). Every module page renders
 // the same sections through ModulePage.astro; a page only supplies this
 // content and its product shot (the hero mock, in the `shot` slot).
+import type { AgentRole } from "../binah/mascot/AgentMascot";
 import type { ModuleId } from "../binah/modules";
 import type { IconName } from "./icons";
 
@@ -34,6 +35,7 @@ export type MiniVisual =
   | { type: "stat"; label: string; value: string; delta?: string; bars: number[]; result?: string };
 
 export interface HighlightCard {
+  agent?: AgentRole;
   kicker: string;
   name: string;
   /** Optional live status next to the kicker, e.g. "En línea" or "Automático". */

@@ -78,6 +78,7 @@ export const salud: SectorContent = {
         points: [],
       },
       {
+        agent: "reservas",
         kicker: "Reprogramaciones",
         name: "Otra hora con la misma profesional",
         body: "El cliente pide mover su cita. El agente consulta los horarios disponibles para el servicio habilitado y actualiza la reserva cuando el cliente elige una opción.",

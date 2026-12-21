@@ -12,6 +12,7 @@ import Footer from "../binah/Footer.astro";
 import PageHero from "../marketing/PageHero.astro";
 import Reveal from "../marketing/Reveal.astro";
 import HomeCta from "../home/HomeCta.astro";
+import AgentMascot from "../binah/mascot/AgentMascot.tsx";
 import ChannelIcon from "../binah/ChannelIcon.astro";
 import { ModuleGlyph } from "../binah/brands";
 import { BINAH_MODULES, type ModuleId } from "../binah/modules";
@@ -281,16 +282,21 @@ const structuredData = [
                       )}
                     </div>
                     <div class="mp-card-copy">
-                      <div class="mp-card-top">
-                        <span class="mp-card-kicker">{card.kicker}</span>
-                        {card.status && (
-                          <span class="mp-card-status">
-                            <span class="mp-dot" />
-                            {card.status}
-                          </span>
-                        )}
+                      <div class="mp-card-heading">
+                        {card.agent && <AgentMascot agent={card.agent} size={60} />}
+                        <div class="mp-card-title">
+                          <div class="mp-card-top">
+                            <span class="mp-card-kicker">{card.kicker}</span>
+                            {card.status && (
+                              <span class="mp-card-status">
+                                <span class="mp-dot" />
+                                {card.status}
+                              </span>
+                            )}
+                          </div>
+                          <h3>{card.name}</h3>
+                        </div>
                       </div>
-                      <h3>{card.name}</h3>
                       <p>{card.body}</p>
                       {card.points.length > 0 && (
                         <ul class="mp-card-points">
@@ -775,8 +781,18 @@ const structuredData = [
     flex-direction: column;
     padding: 22px 24px 24px;
   }
+  .mp-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .mp-card-title {
+    flex: 1;
+    min-width: 0;
+  }
   .mp-card-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;

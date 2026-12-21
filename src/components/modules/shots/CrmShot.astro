@@ -4,6 +4,7 @@
 // home hero (Laura Gómez, pedido #4821, $289.900), so the pages read as one
 // product. Decorative and illustrative: the figure has a text alternative.
 import ChannelIcon from "../../binah/ChannelIcon.astro";
+import AgentMascot from "../../binah/mascot/AgentMascot.tsx";
 import AppWindow from "../AppWindow.astro";
 
 type Channel = "whatsapp" | "instagram" | "email" | "web" | "call";
@@ -92,7 +93,7 @@ const stages = [
             <b>Laura Gómez</b>
             <span>Instagram · Cliente desde 2025</span>
           </span>
-          <span class="cis-agent"><span class="cis-pulse"></span>Agente de ventas</span>
+          <span class="cis-agent"><AgentMascot agent="ventas" size={24} />Agente de ventas</span>
         </div>
 
         <div class="cis-msgs">
@@ -135,8 +136,8 @@ const stages = [
         <div class="cis-section">
           <span class="cis-label">Asignación</span>
           <div class="cis-assign">
-            <span class="cis-assign-row"><span class="cis-assign-icon"><span class="cis-pulse"></span></span>Agente de ventas</span>
-            <span class="cis-assign-row is-muted"><span class="cis-assign-icon is-person">AN</span>Ana · respaldo humano</span>
+            <span class="cis-assign-row"><AgentMascot agent="ventas" size={22} />Agente de ventas</span>
+            <span class="cis-assign-row is-muted"><span class="cis-assign-icon">AN</span>Ana · respaldo humano</span>
           </div>
         </div>
         <div class="cis-section">
@@ -349,40 +350,13 @@ const stages = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 11px;
+    padding: 3px 11px 3px 3px;
     border-radius: 999px;
     font-size: 11.5px;
     font-weight: 500;
     color: #17734b;
     background: #e3f5ec;
     white-space: nowrap;
-  }
-  .cis-pulse {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #22a06b;
-  }
-  .cis-pulse::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1.5px solid #22a06b;
-    animation: cis-pulse 2.2s ease-out infinite;
-  }
-  @keyframes cis-pulse {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.9;
-    }
-    80%,
-    100% {
-      transform: scale(1.5);
-      opacity: 0;
-    }
   }
 
   .cis-msgs {
@@ -585,14 +559,12 @@ const stages = [
     color: var(--hp-mute);
   }
   .cis-assign-icon {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
     border-radius: 50%;
     display: grid;
     place-items: center;
-  }
-  .cis-assign-icon.is-person {
     font-size: 8px;
     font-weight: 600;
     color: #fff;
@@ -628,12 +600,6 @@ const stages = [
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
         center / 12px no-repeat,
       var(--hp-purple);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cis-pulse::after {
-      animation: none;
-    }
   }
 
   @media (max-width: 1100px) {
@@ -681,7 +647,8 @@ const stages = [
 
   @media (max-width: 420px) {
     .cis-agent {
-      padding: 4px 9px;
+      padding-right: 9px;
+      gap: 5px;
       font-size: 10.5px;
     }
     .cis-chat-who span {

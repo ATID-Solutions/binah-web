@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/binah/Nav.astro";
 import Footer from "../components/binah/Footer.astro";
 import CtaBand from "../components/binah/CtaBand.astro";
+import AgentMascot from "../components/binah/mascot/AgentMascot.tsx";
 import ModuleMockFrame from "../components/binah/ModuleMockFrame.tsx";
 import OperationalSavingsCalculator from "../components/binah/OperationalSavingsCalculator.tsx";
 import {
@@ -115,7 +116,14 @@ const typedPage = page as MarketingPageDetail;
           <section class="marketing-detail-hero">
             <div class="container-binah marketing-detail-hero-inner">
               <div class="marketing-detail-copy">
-                <div class="eyebrow">{typedPage.eyebrow}</div>
+                <div class="eyebrow">
+                  {typedPage.agent ? (
+                    <>
+                      <AgentMascot agent={typedPage.agent} size={64} />
+                      Agente de {typedPage.agent}
+                    </>
+                  ) : typedPage.eyebrow}
+                </div>
                 <h1 class="display display-lg">{typedPage.h1}</h1>
                 <p class="lead">{typedPage.lead}</p>
                 <div class="hero-cta">
@@ -133,7 +141,7 @@ const typedPage = page as MarketingPageDetail;
                   <p>{typedPage.heroMetricLabel}</p>
                 </div>
                 <div class="detail-mock-frame">
-                  <ModuleMockFrame id={typedPage.moduleId} client:load />
+                  <ModuleMockFrame id={typedPage.moduleId} />
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import type { AgentRole } from "../components/binah/mascot/AgentMascot";
 import { BINAH_MODULES, type ModuleId } from "../components/binah/modules";
 
 export type MarketingPageKind = "module" | "solution";
@@ -26,6 +27,7 @@ export interface MarketingPageDetail {
   title: string;
   description: string;
   eyebrow: string;
+  agent?: Exclude<AgentRole, "coceo">;
   h1: string;
   lead: string;
   moduleId: ModuleId;
@@ -366,6 +368,7 @@ export const SEO_FEATURE_PAGES: MarketingPageDetail[] = [
     kind: "solution",
     priority: "P0",
     slug: "agente-ia-ventas-whatsapp",
+    agent: "ventas",
     path: "/agente-ia-ventas-whatsapp",
     title: "Agente IA de ventas por WhatsApp — Binah",
     description:
@@ -609,6 +612,7 @@ const additionalSolutions: Array<
   {
     priority: "P1",
     slug: "agente-ia-soporte-clientes-whatsapp",
+    agent: "soporte",
     title: "Agente IA de soporte por WhatsApp — Binah",
     description: "Automatiza respuestas de soporte, estado de pedidos, cambios, devoluciones y preguntas frecuentes por WhatsApp.",
     h1: "Soporte que entiende el pedido antes de responder.",
@@ -635,6 +639,7 @@ const additionalSolutions: Array<
   {
     priority: "P1",
     slug: "agente-ia-reservas-citas-whatsapp",
+    agent: "reservas",
     title: "Agente IA para reservas y citas por WhatsApp — Binah",
     description: "Agenda citas, confirma horarios, envía recordatorios y reduce no-shows para negocios de servicios.",
     h1: "Reservas por WhatsApp sin perseguir horarios.",
@@ -1462,6 +1467,7 @@ const additionalSolutions: Array<
   {
     priority: "P2",
     slug: "base-conocimiento-agente-ia-soporte",
+    agent: "soporte",
     title: "Base de conocimiento para agente IA de soporte — Binah",
     description: "Entrena agentes IA con políticas, preguntas frecuentes, catálogo, procesos y tono de marca.",
     h1: "La IA responde mejor cuando conoce tu negocio.",
@@ -1704,6 +1710,7 @@ export const ADDITIONAL_SEO_FEATURE_PAGES: MarketingPageDetail[] = additionalSol
   title: page.title,
   description: page.description,
   eyebrow: `Solución SEO / ${page.moduleName}`,
+  agent: page.agent,
   h1: page.h1,
   lead: page.lead,
   moduleId: page.moduleId,
