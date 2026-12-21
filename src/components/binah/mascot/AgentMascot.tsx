@@ -5,7 +5,8 @@ import ventas from "./assets/ventas.webp?url";
 import "./mascot.css";
 
 // Binah's 3D portraits (ATID-Solutions/binah#2853). Co-CEO uses happy-avatar
-// unchanged. Sales, support and bookings add props to wave, idea and point.
+// unchanged. Sales adds a headset to the wave pose, support a laptop to
+// the idea pose, and bookings a calendar to the point pose.
 const portraits = { coceo, ventas, soporte, reservas };
 export type AgentRole = keyof typeof portraits;
 

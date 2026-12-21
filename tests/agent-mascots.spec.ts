@@ -12,9 +12,11 @@ async function expectPortrait(image: Locator, role: string) {
 }
 
 test("each agent has its own portrait and Co-CEO keeps the same face in chat", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/#agentes");
   const cards = page.locator("#agentes li");
   await expect(cards).toHaveCount(4);
+  expect(await cards.evaluateAll((items) => items.every((item) => item.scrollWidth <= item.clientWidth))).toBe(true);
   for (const role of ["ventas", "soporte", "reservas"]) {
     const card = cards.filter({ hasText: `Agente de ${role}` });
     await expectPortrait(card.locator("img"), role);
@@ -30,6 +32,8 @@ test("CRM and the linked solutions show the corresponding agent on phones", asyn
     const link = page.getByRole("link", { name: `Agente de ${role}`, exact: true });
     const card = page.locator("article").filter({ has: link });
     await expectPortrait(card.locator("img"), role);
+    const heading = card.locator(".mp-card-heading");
+    expect(await heading.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     await link.click();
     await expectPortrait(page.locator(".marketing-detail-copy img"), role);
     await page.goBack();
