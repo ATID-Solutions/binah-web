@@ -62,8 +62,9 @@ const structuredData = {
                   class="sector-photo"
                   src={getSectorPhotos(path).card}
                   alt={cardAlt}
+                  loading={index < 3 ? "eager" : "lazy"}
                   widths={[416, 640, 832, 1200]}
-                  sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px"
+                  sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 640px) calc(100vw - 64px), (max-width: 1000px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px"
                 />
                 <div class="sector-body">
                   <h2 id={`sector-${index}`}>{hero.crumb}</h2>
