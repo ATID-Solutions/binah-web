@@ -3,6 +3,8 @@ import type { SectorContent } from "./types";
 export const salud: SectorContent = {
   path: "/sectores/salud-y-belleza",
   icon: "calendar",
+  cardAlt: "Una esteticista aplica un tratamiento facial a una clienta.",
+  heroFocus: "82%",
   summary: "Coordina las citas de cada profesional con la disponibilidad de las salas y los equipos.",
   seo: {
     title: "Agenda de citas para salud y belleza en Colombia — Binah",

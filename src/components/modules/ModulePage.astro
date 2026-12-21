@@ -21,6 +21,7 @@ import { absoluteUrl } from "../../lib/seo";
 import { ICONS } from "./icons";
 import type { ModuleContent } from "./types";
 import type { SectorContent } from "../../data/sectors/types";
+import { getSectorPhotos } from "../sectors/photos";
 import "../../styles/marketing.css";
 
 interface Props {
@@ -30,6 +31,7 @@ interface Props {
 const { content: c } = Astro.props;
 const demoHref = waUrl(c.demoMessage);
 const isSector = "example" in c;
+const photos = isSector ? getSectorPhotos(c.path) : undefined;
 const parent = isSector
   ? { label: "Sectores", href: "/sectores" }
   : { label: "Módulos", href: "/modulos" };
@@ -111,6 +113,7 @@ const structuredData = [
   description={c.seo.description}
   page={isSector ? "sectores" : "modulos"}
   canonicalPath={c.path}
+  ogImage={photos?.card.src}
   navVariant="overlay"
   structuredData={structuredData}
 >
@@ -123,6 +126,8 @@ const structuredData = [
       title={c.hero.title}
       accent={c.hero.accent}
       lead={c.hero.lead}
+      background={photos?.hero}
+      backgroundFocus={isSector ? c.heroFocus : undefined}
       primaryLabel="Agendar demo"
       primaryHref={demoHref}
       secondaryLabel="Ver precios"
