@@ -3,7 +3,9 @@ import type { SectorContent } from "./types";
 export const inmobiliarias: SectorContent = {
   path: "/sectores/inmobiliarias",
   icon: "building",
-  cardAlt: "Una asesora inmobiliaria muestra a una pareja la vista desde un apartamento.",
+  cardAlt: "Una asesora presenta la maqueta de un edificio en una oficina con el logo de Inurbanas.",
+  heroLocation: "El Poblado, Medellín",
+  heroFocus: "75%",
   summary: "Sigue cada consulta por inmueble, desde la primera pregunta hasta la visita con el asesor.",
   seo: {
     title: "CRM inmobiliario para arriendos y ventas en Colombia — Binah",

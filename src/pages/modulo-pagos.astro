@@ -4,6 +4,8 @@ import PaymentsShot from "../components/modules/shots/PaymentsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
 import { WA_MESSAGES } from "../components/binah/whatsapp";
 
+export const prerender = true;
+
 const content: ModuleContent = {
   id: "invoice",
   path: "/modulo-pagos",

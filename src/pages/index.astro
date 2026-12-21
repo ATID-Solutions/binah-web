@@ -16,6 +16,8 @@ import Reveal from "../components/marketing/Reveal.astro";
 import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
 import "../styles/marketing.css";
 
+export const prerender = true;
+
 const demoHref = waUrl(WA_MESSAGES.demo);
 const chatFallbackHref = waUrl(WA_MESSAGES.general);
 ---

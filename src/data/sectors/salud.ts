@@ -4,6 +4,7 @@ export const salud: SectorContent = {
   path: "/sectores/salud-y-belleza",
   icon: "calendar",
   cardAlt: "Una esteticista aplica un tratamiento facial a una clienta.",
+  heroLocation: "Provenza, Medellín",
   heroFocus: "82%",
   summary: "Coordina las citas de cada profesional con la disponibilidad de las salas y los equipos.",
   seo: {

@@ -3,8 +3,9 @@ import type { SectorContent } from "./types";
 export const educacion: SectorContent = {
   path: "/sectores/educacion-y-membresias",
   icon: "graduation",
-  cardAlt: "Una estudiante participa en clase mientras sus compañeros toman apuntes.",
-  heroFocus: "78%",
+  cardAlt: "Dos estudiantes con el uniforme del Marymount de Barranquilla estudian juntos en clase.",
+  heroLocation: "Puerto Colombia, Atlántico",
+  heroFocus: "92%",
   summary: "Acompaña a cada interesado desde el formulario de inscripción hasta la renovación de su membresía.",
   seo: {
     title: "CRM para academias, inscripciones y membresías — Binah",

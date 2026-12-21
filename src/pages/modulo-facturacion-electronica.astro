@@ -4,6 +4,8 @@ import InvoicingShot from "../components/modules/shots/InvoicingShot.astro";
 import type { ModuleContent } from "../components/modules/types";
 import { WA_MESSAGES } from "../components/binah/whatsapp";
 
+export const prerender = true;
+
 const content: ModuleContent = {
   id: "facturacion",
   path: "/modulo-facturacion-electronica",

@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  photos: { card: ImageMetadata; cardAlt: string };
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  photos,
+  eager = false,
+  sizes = "(max-width: 620px) calc(100vw - 40px), (max-width: 640px) calc(100vw - 64px), (max-width: 1000px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px",
+} = Astro.props;
+---
+
+<Image
+  class="catalog-photo"
+  src={photos.card}
+  alt={photos.cardAlt}
+  loading={eager ? "eager" : "lazy"}
+  widths={[320, 416, 640, 832, 1200]}
+  sizes={sizes}
+/>
+
+<style>
+  .catalog-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

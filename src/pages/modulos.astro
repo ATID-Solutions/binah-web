@@ -5,11 +5,17 @@ import Footer from "../components/binah/Footer.astro";
 import PageHero from "../components/marketing/PageHero.astro";
 import Reveal from "../components/marketing/Reveal.astro";
 import HomeCta from "../components/home/HomeCta.astro";
-import { ModuleGlyph, BrandTile, type BrandIcon } from "../components/binah/brands";
+import { BrandTile, type BrandIcon } from "../components/binah/brands";
+import CatalogPhoto from "../components/marketing/CatalogPhoto.astro";
+import CatalogPhotoNote from "../components/marketing/CatalogPhotoNote.astro";
+import { getModulePhotos } from "../components/marketing/catalogPhotos";
+import panorama from "../assets/modulos/modulos-hero.jpg";
 import { BINAH_MODULES, MODULE_LOGOS } from "../components/binah/modules";
 import { FEATURED_SOLUTIONS } from "../lib/marketing-pages";
 import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
 import "../styles/marketing.css";
+
+export const prerender = true;
 
 const demoHref = waUrl(WA_MESSAGES.demo);
 // Display names that differ from the module data (which also feeds each
@@ -23,6 +29,7 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
   description="Explora los módulos de Binah: CRM, soporte, ventas, facturación electrónica, contabilidad, operaciones, tareas y más herramientas conectadas en una sola base de datos."
   page="modulos"
   canonicalPath="/modulos"
+  ogImage={panorama.src}
   navVariant="overlay"
 >
   <Nav />
@@ -32,45 +39,45 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
       eyebrow="Catálogo · 10 módulos"
       title="Toma solo los que necesitas."
       accent="O todos."
+      background={panorama}
+      backgroundFocus="14%"
+      location="Centro Internacional, Bogotá"
       lead="Cada módulo funciona independiente. Pero cuando los activas todos, Binah se convierte en el único sistema que tu negocio necesita."
       primaryLabel="Agendar demo"
       primaryHref={demoHref}
       secondaryLabel="Ver precios"
       secondaryHref="/precios"
-    />
-
-    <section class="hp-section" aria-label="Módulos de Binah">
-      <div class="container-binah">
+      straddle={144}
+    >
+      <section slot="straddle" class="catalog-section" aria-label="Módulos de Binah" data-nav-light>
         <ul class="catalog">
           {
             modules.map((m, index) => (
               <li class="hp-reveal" style={`--d: ${(index % 3) * 80}ms`}>
-                <a href={m.href} class="mod hp-card">
-                  <span class="mod-top">
-                    <span class="mod-glyph">
-                      <ModuleGlyph id={m.id} size={24} />
-                    </span>
+                <a href={m.href} class="mod hp-card" aria-labelledby={`module-${m.id}`}>
+                  <CatalogPhoto photos={getModulePhotos(m.id)} eager={index < 3} />
+                  <div class="mod-body">
                     <span class="mod-num">Módulo {m.num}</span>
-                  </span>
-                  <h2>{m.title}</h2>
-                  <p class="mod-tagline">{m.tagline}</p>
-                  <ul class="hp-checks">
-                    {m.features.slice(0, 4).map((f) => (
-                      <li>{f}</li>
-                    ))}
-                  </ul>
-                  <span class="mod-foot">
-                    {m.logos.length > 0 && (
-                      <span class="mod-logos">
-                        {m.logos.slice(0, 3).map((icon) => (
-                          <BrandTile icon={icon as BrandIcon} size={24} />
-                        ))}
+                    <h2 id={`module-${m.id}`}>{m.title}</h2>
+                    <p class="mod-tagline">{m.tagline}</p>
+                    <ul class="hp-checks">
+                      {m.features.slice(0, 4).map((f) => (
+                        <li>{f}</li>
+                      ))}
+                    </ul>
+                    <span class="mod-foot">
+                      {m.logos.length > 0 && (
+                        <span class="mod-logos">
+                          {m.logos.slice(0, 3).map((icon) => (
+                            <BrandTile icon={icon as BrandIcon} size={24} />
+                          ))}
+                        </span>
+                      )}
+                      <span class="mod-link">
+                        Ver módulo <span class="hp-arrow" aria-hidden="true">→</span>
                       </span>
-                    )}
-                    <span class="mod-link">
-                      Ver módulo <span class="hp-arrow" aria-hidden="true">→</span>
                     </span>
-                  </span>
+                  </div>
                 </a>
               </li>
             ))
@@ -87,8 +94,9 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+        <CatalogPhotoNote />
+      </section>
+    </PageHero>
 
     <section class="hp-section hp-section--alt" aria-labelledby="mod-solutions-title">
       <div class="container-binah">
@@ -133,6 +141,9 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
 </Layout>
 
 <style>
+  .catalog-section {
+    padding-bottom: clamp(80px, 9vw, 132px);
+  }
   .catalog {
     list-style: none;
     margin: 0;
@@ -144,26 +155,18 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
   .catalog > li {
     display: flex;
   }
-  .mod {
+  .mod,
+  .mod-body {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 26px;
   }
-  .mod-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+  .mod {
+    overflow: hidden;
   }
-  .mod-glyph {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    background: var(--hp-lavender);
-    color: var(--hp-purple);
+  .mod-body {
+    padding: clamp(22px, 2.2vw, 30px);
   }
   .mod-num {
     font-family: var(--font-mono);
@@ -173,7 +176,7 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
     color: var(--hp-mute);
   }
   .mod h2 {
-    margin: 22px 0 0;
+    margin: 10px 0 0;
     font-size: 22px;
     line-height: 1.2;
     letter-spacing: -0.025em;
@@ -185,6 +188,11 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
     font-size: 14.5px;
     line-height: 1.55;
     color: var(--hp-mute);
+  }
+  @media (min-width: 641px) {
+    .mod-tagline {
+      min-height: 2lh;
+    }
   }
   .mod .hp-checks {
     margin-top: 20px;
@@ -230,7 +238,8 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 30px;
+    justify-content: center;
+    padding: clamp(26px, 5vw, 70px);
     border-radius: var(--hp-radius);
     color: #fff;
     background:
@@ -261,7 +270,6 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
     color: rgba(255, 255, 255, 0.82);
   }
   .cta-links {
-    margin-top: auto;
     padding-top: 24px;
     display: flex;
     flex-wrap: wrap;
@@ -362,9 +370,6 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
     .catalog,
     .solutions {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .mod {
-      padding: 22px;
     }
   }
 </style>

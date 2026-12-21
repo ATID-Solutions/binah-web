@@ -3,8 +3,9 @@ import type { SectorContent } from "./types";
 export const servicios: SectorContent = {
   path: "/sectores/servicios-y-soporte",
   icon: "ticket",
-  cardAlt: "Un agente de soporte atiende una llamada con su equipo.",
-  heroFocus: "17%",
+  cardAlt: "Puestos de atención con diademas y el logo de Aliat en la pared de la oficina.",
+  heroLocation: "Zona T, Bogotá",
+  heroFocus: "75%",
   summary: "Convierte solicitudes de servicio en tickets con prioridad, responsable y fecha de respuesta.",
   seo: {
     title: "Software de tickets y soporte al cliente en Colombia — Binah",

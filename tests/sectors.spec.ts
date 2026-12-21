@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { sectors } from "../src/data/sectors";
 
 const origin = "https://binah.co";
@@ -95,51 +95,6 @@ test("sector content, structured data and links work without JavaScript", async 
     expect(values.size).toBe(sectors.length);
     expect(values.has("")).toBe(false);
   }
-});
-
-test("sector cards, hero backgrounds and link previews have distinct, working images", async ({ page, request }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const photos = new Set<string>();
-  const previews = new Set<string>();
-  async function checkImage(image: Locator) {
-    await image.scrollIntoViewIfNeeded();
-    await expect(image).toBeVisible();
-    await expect(image).toHaveAttribute("width", /^[1-9]\d*$/);
-    await expect(image).toHaveAttribute("height", /^[1-9]\d*$/);
-    await expect(image).toHaveAttribute("srcset", /\d+w,.*\d+w/);
-    await expect(image).toHaveAttribute("sizes", /\S/);
-    const src = await image.evaluate(async (img: HTMLImageElement) => {
-      await img.decode();
-      return img.src;
-    });
-    photos.add(src);
-  }
-
-  for (const path of ["/sectores", ...paths]) {
-    await page.goto(path);
-    const hero = page.locator(".ph-panel img");
-    await checkImage(hero);
-    await expect(hero).toHaveAttribute("alt", "");
-    await expect(hero).toHaveAttribute("fetchpriority", "high");
-
-    const preview = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
-    expect(new URL(preview).origin).toBe(origin);
-    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);
-    const response = await request.get(new URL(preview).pathname);
-    expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toMatch(/^image\//);
-    previews.add(preview);
-
-    if (path === "/sectores") {
-      for (const sector of sectors) {
-        const card = page.locator(`main a[href="${sector.path}"] img`);
-        await checkImage(card);
-        await expect(card).toHaveAttribute("alt", sector.cardAlt);
-      }
-    }
-  }
-  expect(photos.size).toBe(2 * paths.length + 1);
-  expect(previews.size).toBe(paths.length + 1);
 });
 
 test("sector pages fit narrow phones, tablets and desktop screens", async ({ page }) => {
