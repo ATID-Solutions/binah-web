@@ -78,6 +78,7 @@ test("home and sectors use their own landmarks and link previews", async ({ page
   expect((await request.get(new URL(preview).pathname)).status()).toBe(200);
   await expect(page.locator(".hh-tools [data-marquee]")).toBeVisible();
   await expect(page.locator(".hh-clients [data-marquee]")).toBeVisible();
+  await expect(page.locator(".hh-location")).toContainText("Ventana al Mundo, Barranquilla · Recreación con IA");
   await expect(page.locator(".hh")).not.toContainText("Ejemplo ilustrativo");
   await expect(page.locator(".hh")).not.toContainText("app.binah.co/ventas");
 
@@ -97,7 +98,7 @@ test("home and module cards fit phones, tablets and desktop", async ({ page }) =
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       if (route === "/") {
-        const overflow = await page.locator(".hh-inner, .hh-copy, .hh h1, .hh-clients").evaluateAll((nodes) =>
+        const overflow = await page.locator(".hh-panel, .hh-inner, .hh-copy, .hh h1, .hh-location, .hh-clients").evaluateAll((nodes) =>
           nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className),
         );
         expect(overflow, `Home hero at ${width}px`).toEqual([]);

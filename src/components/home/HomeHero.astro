@@ -47,7 +47,7 @@ const clients = [
 <section class="hh" aria-labelledby="hp-hh-title">
   <div class="hh-panel" data-nav-dark>
     <div class="hh-ventana" aria-hidden="true">
-      <Image src={ventana} widths={[768, 1088, 1440, ventana.width]} sizes="100vw" alt="" priority />
+      <Image src={ventana} widths={[768, 1088, ventana.width]} sizes="100vw" alt="" priority />
     </div>
 
     <div class="container-binah hh-inner">
@@ -93,6 +93,7 @@ const clients = [
         <p class="hh-band-label hh-band-label--dark">Conectado con las herramientas que ya usas</p>
         <HomeMarquee items={tools} variant="tools" label="los logos de integraciones" duration={48} />
       </div>
+      <p class="hh-location">Ventana al Mundo, Barranquilla · Recreación con IA</p>
     </div>
   </div>
 
@@ -126,7 +127,7 @@ const clients = [
     overflow: hidden;
     margin-top: calc(var(--hp-nav-h) * -1);
     padding-top: var(--hp-nav-h);
-    padding-bottom: clamp(40px, 4.5vw, 64px);
+    padding-bottom: clamp(18px, 2vw, 26px);
     border-radius: 0 0 var(--hp-radius-lg) var(--hp-radius-lg);
     background: #101522;
   }
@@ -265,6 +266,14 @@ const clients = [
   .hh-tools {
     margin-top: clamp(48px, 5vw, 64px);
     text-align: center;
+  }
+  .hh-location {
+    margin: clamp(12px, 1.5vw, 20px) 0 0;
+    color: #b6b9c6;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 12px;
+    line-height: 1.5;
   }
   .hh-clients {
     padding-top: 56px;
