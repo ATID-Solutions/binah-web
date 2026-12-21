@@ -1,5 +1,6 @@
 ---
 import CatalogPhoto from "../../components/marketing/CatalogPhoto.astro";
+import CatalogPhotoNote from "../../components/marketing/CatalogPhotoNote.astro";
 import panorama from "../../assets/sectores/sectores-hero.jpg";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/binah/Nav.astro";
@@ -55,25 +56,28 @@ const structuredData = {
       lead="Elige tu sector para ver qué pasa después del primer mensaje, quién se encarga de cada paso y qué ve tu equipo en Binah."
       straddle={144}
     >
-      <ul slot="straddle" class="sectors" aria-label="Soluciones por sector" data-nav-light>
-        {
-          sectors.map((sector, index) => (
-            <li class="hp-reveal" style={`--d: ${(index % 3) * 70}ms`}>
-              <a class="sector hp-card" href={sector.path} aria-labelledby={`sector-${index}`}>
-                <CatalogPhoto photos={getSectorPhotos(sector)} eager={index < 3} />
-                <div class="sector-body">
-                  <h2 id={`sector-${index}`}>{sector.hero.crumb}</h2>
-                  <p>{sector.summary}</p>
-                  <ul class="hp-checks">
-                    {sector.features.items.map(({ title }) => <li>{title}</li>)}
-                  </ul>
-                  <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div slot="straddle" class="catalog-section" data-nav-light>
+        <ul class="sectors" aria-label="Soluciones por sector">
+          {
+            sectors.map((sector, index) => (
+              <li class="hp-reveal" style={`--d: ${(index % 3) * 70}ms`}>
+                <a class="sector hp-card" href={sector.path} aria-labelledby={`sector-${index}`}>
+                  <CatalogPhoto photos={getSectorPhotos(sector)} eager={index < 3} />
+                  <div class="sector-body">
+                    <h2 id={`sector-${index}`}>{sector.hero.crumb}</h2>
+                    <p>{sector.summary}</p>
+                    <ul class="hp-checks">
+                      {sector.features.items.map(({ title }) => <li>{title}</li>)}
+                    </ul>
+                    <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
+                  </div>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <CatalogPhotoNote />
+      </div>
     </PageHero>
 
     <HomeCta
@@ -90,13 +94,16 @@ const structuredData = {
 </Layout>
 
 <style>
+  .catalog-section {
+    padding-bottom: clamp(80px, 9vw, 132px);
+  }
   .sectors {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     list-style: none;
     margin: 0;
-    padding: 0 0 clamp(80px, 9vw, 132px);
+    padding: 0;
   }
   .sectors > li {
     display: flex;

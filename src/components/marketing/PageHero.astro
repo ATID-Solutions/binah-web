@@ -66,7 +66,7 @@ const hasStraddle = Astro.slots.has("straddle");
             class="ph-photo"
             src={background}
             alt=""
-            widths={[768, 1088, 1440, 1792]}
+            widths={[768, 1088, 1440, Math.min(1792, background.width)]}
             sizes="100vw"
             priority
             style={{ objectPosition: `${backgroundFocus} 42%` }}
@@ -96,12 +96,13 @@ const hasStraddle = Astro.slots.has("straddle");
           <span aria-current="page">{crumb}</span>
         </nav>
         {location && (
-          <span class="ph-location" title={`Escena generada con IA e inspirada en ${location}`}>
+          <span class="ph-location">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="2.8" />
             </svg>
-            {location}
+            <span>{location}</span>
+            <span class="ph-source">Recreación con IA</span>
           </span>
         )}
       </div>
@@ -258,8 +259,16 @@ const hasStraddle = Astro.slots.has("straddle");
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
   }
   .ph-location svg {
+    flex: none;
     width: 15px;
     height: 15px;
+  }
+  .ph-source {
+    margin-left: 3px;
+    padding-left: 9px;
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    white-space: nowrap;
   }
   .ph-crumb {
     display: flex;

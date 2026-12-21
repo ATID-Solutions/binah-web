@@ -39,7 +39,7 @@ for (const { directory, paths } of catalogs) {
       photos.add(await checkImage(hero));
       await expect(hero).toHaveAttribute("alt", "");
       await expect(hero).toHaveAttribute("fetchpriority", "high");
-      await expect(page.locator(".ph-location")).toHaveText(/\S/);
+      await expect(page.locator(".ph-location")).toContainText("Recreación con IA");
 
       const preview = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
       expect(new URL(preview).origin).toBe(origin);
@@ -50,6 +50,7 @@ for (const { directory, paths } of catalogs) {
       previews.add(preview);
 
       if (path === directory) {
+        await expect(page.getByText(/Las imágenes son recreaciones/)).toBeVisible();
         for (const href of paths) {
           const link = page.locator(`main a[href="${href}"]:has(.catalog-photo)`);
           const card = link.locator(".catalog-photo");

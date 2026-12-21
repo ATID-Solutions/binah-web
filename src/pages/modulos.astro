@@ -7,6 +7,7 @@ import Reveal from "../components/marketing/Reveal.astro";
 import HomeCta from "../components/home/HomeCta.astro";
 import { BrandTile, type BrandIcon } from "../components/binah/brands";
 import CatalogPhoto from "../components/marketing/CatalogPhoto.astro";
+import CatalogPhotoNote from "../components/marketing/CatalogPhotoNote.astro";
 import { getModulePhotos } from "../components/marketing/catalogPhotos";
 import panorama from "../assets/modulos/modulos-hero.jpg";
 import { BINAH_MODULES, MODULE_LOGOS } from "../components/binah/modules";
@@ -93,6 +94,7 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
             </div>
           </li>
         </ul>
+        <CatalogPhotoNote />
       </section>
     </PageHero>
 

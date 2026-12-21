@@ -228,12 +228,13 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
     color: var(--hp-mute);
   }
   .tile-copy {
+    position: relative;
     padding: 22px 26px 26px;
   }
-  a.tile::after {
+  a.tile .tile-copy::after {
     content: "↗";
     position: absolute;
-    top: 16px;
+    top: 18px;
     right: 16px;
     width: 32px;
     height: 32px;
@@ -250,16 +251,11 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
       opacity 0.25s ease,
       transform 0.25s var(--hp-ease);
   }
-  /* On tiles with a mock, keep the chip in the copy area so it never covers
-     the mock's own corner (e.g. the CRM inbox's first tag). */
-  a.tile:has(.tile-visual)::after {
-    top: calc(var(--visual-h) + 18px);
-  }
-  a.tile:has(.tile-visual) .tile-copy h3 {
+  a.tile .tile-copy h3 {
     padding-right: 36px;
   }
-  a.tile:hover::after,
-  a.tile:focus-visible::after {
+  a.tile:hover .tile-copy::after,
+  a.tile:focus-visible .tile-copy::after {
     opacity: 1;
     transform: none;
   }
