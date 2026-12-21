@@ -5,7 +5,7 @@
 // a thread linked to the order, the customer and the invoice. Decorative and
 // illustrative: the figure has a text alternative.
 import { ModuleGlyph } from "../../binah/brands";
-import CoCeoAvatar from "../../binah/mascot/CoCeoAvatar.tsx";
+import AgentMascot from "../../binah/mascot/AgentMascot.tsx";
 import AppWindow from "../AppWindow.astro";
 
 const channels = [
@@ -134,7 +134,7 @@ const linked = [
         </div>
 
         <div class="tcs-msg">
-          <CoCeoAvatar size={30} />
+          <AgentMascot agent="coceo" size={30} />
           <div class="tcs-msg-body">
             <span class="tcs-meta"><b>Co-CEO</b><span class="tcs-tag">IA</span><time>2:50 p. m.</time></span>
             <p class="tcs-ai">Quedan <strong>8 unidades</strong> de PV-2LB en la bodega de Medellín.</p>
@@ -641,7 +641,7 @@ const linked = [
     font-size: 10.5px;
     color: var(--hp-mute);
   }
-  .tcs-msg :global(.coceo-avatar-disc) {
+  .tcs-msg :global(.agent-avatar) {
     margin-top: 1px;
   }
   .tcs-ai strong {

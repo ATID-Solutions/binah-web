@@ -6,6 +6,7 @@
 // as the home hero (Laura Gómez, pedido #4821, FE-10293). Decorative and
 // illustrative: the figure has a text alternative.
 import ChannelIcon from "../../binah/ChannelIcon.astro";
+import AgentMascot from "../../binah/mascot/AgentMascot.tsx";
 import AppWindow from "../AppWindow.astro";
 
 type Tone = "purple" | "green" | "blue" | "amber" | "gray";
@@ -94,7 +95,7 @@ const next = [
       <div class="sup-thread">
         <p class="sup-msg is-in">Hola, la creatina de mi pedido llegó con el sello roto.</p>
         <div class="sup-msg is-out">
-          <span class="sup-by">Agente de soporte · IA</span>
+          <span class="sup-by"><AgentMascot agent="soporte" size={24} />Agente de soporte · IA</span>
           Lo siento, Laura. ¿Me envías una foto del empaque para revisar el caso?
         </div>
         <p class="sup-msg is-in is-file">
@@ -465,7 +466,9 @@ const next = [
     stroke-linejoin: round;
   }
   .sup-by {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 7px;
     margin-bottom: 4px;
     font-family: var(--font-mono);
     font-size: 9.5px;

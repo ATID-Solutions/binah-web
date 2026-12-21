@@ -3,7 +3,7 @@ import { ModuleGlyph } from "../binah/brands";
 import type { ModuleId } from "../binah/modules";
 import HomeMarquee from "./HomeMarquee.astro";
 import ChannelIcon from "../binah/ChannelIcon.astro";
-import CoCeoAvatar from "../binah/mascot/CoCeoAvatar.tsx";
+import AgentMascot from "../binah/mascot/AgentMascot.tsx";
 
 interface Props {
   demoHref: string;
@@ -149,7 +149,7 @@ const clients = [
           <div class="app-body">
             <aside class="app-side">
               <img src="/wordmark-black.png" alt="" class="app-logo" width="62" height="20" />
-              <div class="app-coceo"><CoCeoAvatar size={22} />Co-CEO</div>
+              <div class="app-coceo"><AgentMascot agent="coceo" size={22} />Co-CEO</div>
               <div class="app-side-label">Módulos</div>
               <ul>
                 {
@@ -164,9 +164,9 @@ const clients = [
               <div class="app-agents">
                 <div class="app-agents-title"><span class="app-pulse"></span>Agentes IA · en línea</div>
                 <ul>
-                  <li><b>Ventas</b><span>42 conversaciones</span></li>
-                  <li><b>Soporte</b><span>18 casos resueltos</span></li>
-                  <li><b>Reservas</b><span>9 citas agendadas</span></li>
+                  <li><AgentMascot agent="ventas" size={26} /><b>Ventas</b><span>42 conversaciones</span></li>
+                  <li><AgentMascot agent="soporte" size={26} /><b>Soporte</b><span>18 casos resueltos</span></li>
+                  <li><AgentMascot agent="reservas" size={26} /><b>Reservas</b><span>9 citas agendadas</span></li>
                 </ul>
               </div>
             </aside>
@@ -184,7 +184,7 @@ const clients = [
               </div>
 
               <div class="app-insight">
-                <span class="app-insight-tag"><CoCeoAvatar size={26} />Co-CEO</span>
+                <span class="app-insight-tag"><AgentMascot agent="coceo" size={26} />Co-CEO</span>
                 <p>
                   La proteína de vainilla se agota 2× más rápido que la semana pasada. ¿Preparo la orden de compra al
                   proveedor?
@@ -619,8 +619,14 @@ const clients = [
   }
   .app-agents li {
     display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 8px;
     padding: 5px 0;
     border-top: 1px solid #f1f0eb;
+  }
+  .app-agents li :global(.agent-avatar) {
+    grid-row: span 2;
   }
   .app-agents li b {
     font-weight: 500;

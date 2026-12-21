@@ -4,6 +4,7 @@
 // reservas agent just confirmed (the CRM page's story: "sábado 10:30 con
 // Camila"), followed by its reminder, checklist and postventa. Decorative and
 // illustrative: the figure has a text alternative.
+import AgentMascot from "../../binah/mascot/AgentMascot.tsx";
 import AppWindow from "../AppWindow.astro";
 
 const HOUR = 88; // px per hour in the day grid
@@ -131,7 +132,7 @@ const pos = (s: Slot) => `top: ${(s.from - START) * HOUR + 2}px; height: ${(s.to
       </ul>
 
       <div class="opx-agent">
-        <span class="opx-agent-top"><span class="opx-pulse"></span>Agente de reservas</span>
+        <span class="opx-agent-top"><AgentMascot agent="reservas" size={24} />Agente de reservas</span>
         <span>9 citas agendadas hoy</span>
       </div>
     </aside>
@@ -198,7 +199,7 @@ const pos = (s: Slot) => `top: ${(s.from - START) * HOUR + 2}px; height: ${(s.to
           <div><dt>Cliente</dt><dd>Manuela Castro</dd></div>
           <div><dt>Hora</dt><dd>Sábado · 10:30 a. m.</dd></div>
           <div><dt>Con</dt><dd>Camila · Estilista</dd></div>
-          <div><dt>Origen</dt><dd class="is-ai"><span class="opx-pulse"></span>Agente de reservas</dd></div>
+          <div><dt>Origen</dt><dd class="is-ai"><AgentMascot agent="reservas" size={24} />Agente de reservas</dd></div>
         </dl>
       </div>
 
@@ -343,33 +344,6 @@ const pos = (s: Slot) => `top: ${(s.from - START) * HOUR + 2}px; height: ${(s.to
     font-size: 12px;
     font-weight: 600;
     color: #17734b;
-  }
-  .opx-pulse {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #22a06b;
-  }
-  .opx-pulse::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1.5px solid #22a06b;
-    animation: opx-pulse 2.2s ease-out infinite;
-  }
-  @keyframes opx-pulse {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.9;
-    }
-    80%,
-    100% {
-      transform: scale(1.5);
-      opacity: 0;
-    }
   }
 
   /* Agenda */
@@ -763,12 +737,6 @@ const pos = (s: Slot) => `top: ${(s.from - START) * HOUR + 2}px; height: ${(s.to
   .opx-history b {
     font-weight: 500;
     color: var(--hp-ink);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .opx-pulse::after {
-      animation: none;
-    }
   }
 
   @media (max-width: 1100px) {

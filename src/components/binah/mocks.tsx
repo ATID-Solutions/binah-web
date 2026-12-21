@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import AgentMascot, { type AgentRole } from "./mascot/AgentMascot";
 import type { ModuleId } from "./modules";
 
 function Bar({ w = 50, style }: { w?: number; style?: CSSProperties }) {
@@ -23,20 +24,28 @@ function Row({
 
 function WindowFrame({
   title,
+  agent,
   children,
   style,
 }: {
   title: string;
+  agent?: AgentRole;
   children: ReactNode;
   style?: CSSProperties;
 }) {
   return (
     <div className="mock-window" style={style}>
       <div className="mock-window-header">
-        <div className="mock-dot" />
-        <div className="mock-dot" />
-        <div className="mock-dot" />
-        <span style={{ marginLeft: 10 }}>{title}</span>
+        {agent ? (
+          <AgentMascot agent={agent} size={22} />
+        ) : (
+          <>
+            <div className="mock-dot" />
+            <div className="mock-dot" />
+            <div className="mock-dot" />
+          </>
+        )}
+        <span style={{ marginLeft: agent ? 0 : 10 }}>{title}</span>
       </div>
       <div className="mock-window-body">{children}</div>
     </div>
@@ -45,7 +54,7 @@ function WindowFrame({
 
 function MockCRM() {
   return (
-    <div className="mock">
+    <div className="mock mock-crm">
       <WindowFrame title="binah.app / inbox" style={{ top: 0, left: 0, width: "64%", bottom: "25%" }}>
         <Row>
           <div className="mock-avatar" />
@@ -80,21 +89,21 @@ function MockCRM() {
           <span className="mock-pill">WA</span>
         </Row>
       </WindowFrame>
-      <WindowFrame title="agente · ventas" style={{ top: 0, right: 0, width: "32%", height: "48%" }}>
+      <WindowFrame agent="ventas" title="agente · ventas" style={{ top: 0, right: 0, width: "32%", height: "48%" }}>
         <div style={{ fontSize: 11, color: "var(--mute)", fontFamily: "var(--font-mono)" }}>CONVERSIÓN 7D</div>
         <div style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1 }}>34.2%</div>
         <Bar w={68} />
         <div style={{ fontSize: 11, color: "var(--mute)" }}>+12 vs sem. anterior</div>
       </WindowFrame>
-      <WindowFrame title="agente · reservas" style={{ bottom: 0, left: 0, width: "36%", height: "22%" }}>
+      <WindowFrame agent="reservas" title="agente · reservas" style={{ bottom: 0, left: 0, width: "36%", height: "22%" }}>
         <div style={{ display: "flex", gap: 6 }}>
           {[1, 2, 3, 4, 5, 6, 7].map((i) => (
             <div key={i} style={{ flex: 1, height: 26, borderRadius: 4, background: i === 3 ? "var(--ink)" : "var(--bg-alt)", border: "1px solid var(--line)" }} />
           ))}
         </div>
       </WindowFrame>
-      <WindowFrame title="agente · soporte" style={{ bottom: 0, right: 0, width: "60%", height: "22%" }}>
-        <Row>
+      <WindowFrame agent="soporte" title="agente · soporte" style={{ bottom: 0, right: 0, width: "60%", height: "22%" }}>
+        <Row style={{ padding: "3px 6px" }}>
           <span className="mock-pill">✓ resuelto</span>
           <div style={{ flex: 1, fontSize: 11 }}>Cambio talla — Lina V.</div>
           <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--mute)" }}>3s</span>

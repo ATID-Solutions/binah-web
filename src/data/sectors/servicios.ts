@@ -78,6 +78,7 @@ export const servicios: SectorContent = {
     lead: "Una misma bandeja recibe preguntas frecuentes y problemas que necesitan trabajo en campo. El equipo decide cómo atender cada solicitud.",
     cards: [
       {
+        agent: "soporte",
         kicker: "Autoservicio",
         name: "Una pregunta recurrente",
         body: "El agente de soporte puede usar las instrucciones que tu equipo mantiene en la base de conocimiento. Si la respuesta requiere revisar un equipo, deriva la conversación a una persona.",

@@ -459,6 +459,10 @@
   font-family: var(--font-mono);
   font-size: 11px; color: var(--mute);
 }
+/* Leave room for the agent portraits in the CRM's short stacked windows. */
+.mock-crm .mock-window-header:has(.agent-avatar) { padding: 5px 8px; font-size: 10px; }
+.mock-crm .mock-window-body { padding: 8px; gap: 6px; }
+.mock-crm .mock-row { padding: 6px 8px; }
 .mock-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .mock-dot.filled { background: var(--ink); }
 .mock-window-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -1397,6 +1401,9 @@ body[data-page="index"] .binah-section { border-top: 0; }
   grid-template-columns: minmax(0, 0.92fr) minmax(460px, 1.08fr);
   gap: 72px;
   align-items: center;
+}
+.marketing-detail-copy .eyebrow:has(.agent-avatar)::before {
+  display: none;
 }
 .marketing-detail-copy h1 {
   margin-top: 22px;

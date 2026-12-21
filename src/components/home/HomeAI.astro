@@ -1,12 +1,12 @@
 ---
-import CoCeoAvatar from "../binah/mascot/CoCeoAvatar.tsx";
+import AgentMascot from "../binah/mascot/AgentMascot.tsx";
 
 const agents = [
-  { name: "Agente de ventas", body: "Asesora con tu catálogo, registra el pedido y envía el link de pago." },
-  { name: "Agente de soporte", body: "Responde con tus documentos y FAQ, rastrea guías y escala cuando hace falta." },
-  { name: "Agente de reservas", body: "Agenda citas y recursos según tu disponibilidad real." },
-  { name: "Co-CEO", body: "Lee ventas, costos e inventario y propone la siguiente acción para que tú la apruebes.", lead: true },
-];
+  { role: "ventas", name: "Agente de ventas", body: "Asesora con tu catálogo, registra el pedido y envía el link de pago." },
+  { role: "soporte", name: "Agente de soporte", body: "Responde con tus documentos y FAQ, rastrea guías y escala cuando hace falta." },
+  { role: "reservas", name: "Agente de reservas", body: "Agenda citas y recursos según tu disponibilidad real." },
+  { role: "coceo", name: "Co-CEO", body: "Lee ventas, costos e inventario y propone la siguiente acción para que tú la apruebes." },
+] as const;
 
 const controls = [
   { title: "Auditoría antes de enviar", body: "Un segundo modelo revisa cada respuesta del agente antes de que llegue al cliente." },
@@ -43,12 +43,12 @@ const controls = [
             aria-label="Ejemplo ilustrativo: el Co-CEO compara el cierre del mes con el anterior y propone una campaña de recompra para aprobar."
           >
             <div class="coceo-tabs">
-              <span class="is-active"><CoCeoAvatar size={20} />Co-CEO</span>
+              <span class="is-active"><AgentMascot agent="coceo" size={20} />Co-CEO</span>
               <span>Aprobaciones <i>3</i></span>
             </div>
             <div class="coceo-q">¿Cómo cerramos el mes frente al anterior?</div>
             <div class="coceo-a">
-              <CoCeoAvatar size={34} />
+              <AgentMascot agent="coceo" size={34} />
               <div>
                 <p>
                   Las ventas netas subieron <b>18 %</b>, impulsadas por la tienda online y los pedidos que cerró el
@@ -71,15 +71,17 @@ const controls = [
         </figure>
       </div>
 
-      <ul class="agents">
+      <ul class="agents" id="agentes">
         {
           agents.map((agent, index) => (
-            <li class:list={["hp-reveal", agent.lead && "is-lead"]} style={`--d: ${index * 80}ms`}>
-              <strong>
-                {agent.lead ? <CoCeoAvatar size={26} /> : <span class="agent-dot" aria-hidden="true" />}
-                {agent.name}
-              </strong>
-              <span>{agent.body}</span>
+            <li class:list={["hp-reveal", agent.role === "coceo" && "is-lead"]} style={`--d: ${index * 80}ms`}>
+              <div class="agent-art">
+                <AgentMascot agent={agent.role} size={184} variant="portrait" />
+              </div>
+              <div class="agent-copy">
+                <strong>{agent.name}</strong>
+                <span>{agent.body}</span>
+              </div>
             </li>
           ))
         }
@@ -147,32 +149,32 @@ const controls = [
     gap: 12px;
   }
   .agents li {
-    padding: 18px;
-    border-radius: 14px;
+    overflow: hidden;
+    border-radius: var(--hp-radius);
     border: 1px solid var(--hp-on-dark-line);
     background: var(--hp-on-dark-raised);
-    display: grid;
-    gap: 6px;
   }
-  .agents strong {
+  .agent-art {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 26px;
-    font-size: 15px;
+    justify-content: center;
+    padding: 12px 0 10px;
+    background: radial-gradient(ellipse 65% 95% at 50% 100%, rgba(156, 143, 255, 0.32), transparent);
+    border-bottom: 1px solid var(--hp-on-dark-line);
+  }
+  .agent-copy {
+    display: grid;
+    gap: 8px;
+    padding: 20px 22px 24px;
+  }
+  .agent-copy strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: -0.025em;
     font-weight: 600;
     color: #fff;
   }
-  .agent-dot {
-    width: 7px;
-    height: 7px;
-    margin: 0 4px;
-    border-radius: 50%;
-    background: #3ecf8e;
-    box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.18);
-  }
-  .agents span {
-    font-size: 13.5px;
+  .agent-copy span {
+    font-size: 14px;
     line-height: 1.5;
     color: var(--hp-on-dark-mute);
   }
@@ -403,6 +405,23 @@ const controls = [
     }
     .agents {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .agents li {
+      display: grid;
+      grid-template-columns: min(34%, 136px) 1fr;
+      align-items: center;
+    }
+    .agent-art {
+      padding: 8px 0;
+      background: radial-gradient(ellipse closest-side, rgba(156, 143, 255, 0.28), transparent);
+      border: 0;
+    }
+    .agent-copy {
+      padding: 16px 16px 16px 8px;
+      gap: 6px;
+    }
+    .agent-copy strong {
+      font-size: 17px;
     }
     .coceo-window {
       padding: 16px;
