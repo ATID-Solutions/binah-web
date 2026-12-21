@@ -4,6 +4,8 @@ import OperationsShot from "../components/modules/shots/OperationsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
 import { WA_MESSAGES } from "../components/binah/whatsapp";
 
+export const prerender = true;
+
 const content: ModuleContent = {
   id: "operaciones",
   path: "/modulo-operaciones",

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import CatalogPhoto from "../../components/marketing/CatalogPhoto.astro";
 import panorama from "../../assets/sectores/sectores-hero.jpg";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/binah/Nav.astro";
@@ -8,7 +8,7 @@ import HomeCta from "../../components/home/HomeCta.astro";
 import PageHero from "../../components/marketing/PageHero.astro";
 import Reveal from "../../components/marketing/Reveal.astro";
 import { waUrl, WA_MESSAGES } from "../../components/binah/whatsapp";
-import { getSectorPhotos } from "../../components/sectors/photos";
+import { getSectorPhotos } from "../../components/marketing/catalogPhotos";
 import { sectors } from "../../data/sectors";
 import { absoluteUrl } from "../../lib/seo";
 import "../../styles/marketing.css";
@@ -50,27 +50,22 @@ const structuredData = {
       title="¿Cómo funciona Binah"
       accent="en tu negocio?"
       background={panorama}
+      backgroundFocus="92%"
+      location="Ventana al Mundo, Barranquilla"
       lead="Elige tu sector para ver qué pasa después del primer mensaje, quién se encarga de cada paso y qué ve tu equipo en Binah."
       straddle={144}
     >
       <ul slot="straddle" class="sectors" aria-label="Soluciones por sector" data-nav-light>
         {
-          sectors.map(({ path, cardAlt, hero, summary, features }, index) => (
+          sectors.map((sector, index) => (
             <li class="hp-reveal" style={`--d: ${(index % 3) * 70}ms`}>
-              <a class="sector hp-card" href={path} aria-labelledby={`sector-${index}`}>
-                <Image
-                  class="sector-photo"
-                  src={getSectorPhotos(path).card}
-                  alt={cardAlt}
-                  loading={index < 3 ? "eager" : "lazy"}
-                  widths={[416, 640, 832, 1200]}
-                  sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 640px) calc(100vw - 64px), (max-width: 1000px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px"
-                />
+              <a class="sector hp-card" href={sector.path} aria-labelledby={`sector-${index}`}>
+                <CatalogPhoto photos={getSectorPhotos(sector)} eager={index < 3} />
                 <div class="sector-body">
-                  <h2 id={`sector-${index}`}>{hero.crumb}</h2>
-                  <p>{summary}</p>
+                  <h2 id={`sector-${index}`}>{sector.hero.crumb}</h2>
+                  <p>{sector.summary}</p>
                   <ul class="hp-checks">
-                    {features.items.map(({ title }) => <li>{title}</li>)}
+                    {sector.features.items.map(({ title }) => <li>{title}</li>)}
                   </ul>
                   <span class="hp-link">Ver caso de uso <span class="hp-arrow" aria-hidden="true">→</span></span>
                 </div>
@@ -114,10 +109,6 @@ const structuredData = {
   }
   .sector {
     overflow: hidden;
-  }
-  .sector-photo {
-    width: 100%;
-    height: auto;
   }
   .sector-body {
     padding: clamp(22px, 2.2vw, 30px);

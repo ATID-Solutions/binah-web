@@ -4,6 +4,8 @@ import ReportsShot from "../components/modules/shots/ReportsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
 import { WA_MESSAGES } from "../components/binah/whatsapp";
 
+export const prerender = true;
+
 const content: ModuleContent = {
   id: "reportes",
   path: "/modulo-reportes",

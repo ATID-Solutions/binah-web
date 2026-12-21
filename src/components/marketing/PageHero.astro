@@ -24,6 +24,7 @@ interface Props {
   lead: string;
   background?: ImageMetadata;
   backgroundFocus?: string;
+  location?: string;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;
@@ -41,6 +42,7 @@ const {
   lead,
   background,
   backgroundFocus = "50%",
+  location,
   primaryLabel,
   primaryHref,
   secondaryLabel,
@@ -79,19 +81,30 @@ const hasStraddle = Astro.slots.has("straddle");
     </div>
 
     <div class="container-binah ph-inner">
-      <nav class="ph-crumb" aria-label="Ruta de navegación">
-        <a href="/">Inicio</a>
-        <span aria-hidden="true">/</span>
-        {
-          parent && (
-            <>
-              <a href={parent.href}>{parent.label}</a>
-              <span aria-hidden="true">/</span>
-            </>
-          )
-        }
-        <span aria-current="page">{crumb}</span>
-      </nav>
+      <div class="ph-trail">
+        <nav class="ph-crumb" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">/</span>
+          {
+            parent && (
+              <>
+                <a href={parent.href}>{parent.label}</a>
+                <span aria-hidden="true">/</span>
+              </>
+            )
+          }
+          <span aria-current="page">{crumb}</span>
+        </nav>
+        {location && (
+          <span class="ph-location" title={`Escena generada con IA e inspirada en ${location}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.8" />
+            </svg>
+            {location}
+          </span>
+        )}
+      </div>
 
       <div class="ph-copy">
         <span class="hp-eyebrow hp-eyebrow--dark">{eyebrow}</span>
@@ -229,6 +242,25 @@ const hasStraddle = Astro.slots.has("straddle");
     padding-top: 28px;
   }
 
+  .ph-trail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .ph-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--hp-on-dark);
+    font-size: 13px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  }
+  .ph-location svg {
+    width: 15px;
+    height: 15px;
+  }
   .ph-crumb {
     display: flex;
     align-items: center;
@@ -302,6 +334,9 @@ const hasStraddle = Astro.slots.has("straddle");
     }
   }
   @media (max-width: 760px) {
+    .ph-location {
+      font-size: 12px;
+    }
     .ph-panel {
       border-radius: 0 0 22px 22px;
     }

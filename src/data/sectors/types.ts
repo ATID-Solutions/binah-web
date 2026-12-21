@@ -15,6 +15,7 @@ export interface SectorContent extends Omit<ModuleContent, "id" | "path" | "solu
   path: `/sectores/${string}`;
   icon: IconName;
   cardAlt: string;
+  heroLocation: string;
   /** Horizontal focus of the background when cropped on narrow screens. */
   heroFocus?: `${number}%`;
   summary: string;

@@ -4,6 +4,8 @@ import SupportShot from "../components/modules/shots/SupportShot.astro";
 import type { ModuleContent } from "../components/modules/types";
 import { WA_MESSAGES } from "../components/binah/whatsapp";
 
+export const prerender = true;
+
 const content: ModuleContent = {
   id: "soporte",
   path: "/modulo-soporte",

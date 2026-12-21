@@ -1,5 +1,6 @@
 ---
-import { ModuleGlyph } from "../binah/brands";
+import CatalogPhoto from "../marketing/CatalogPhoto.astro";
+import { getModulePhotos } from "../marketing/catalogPhotos";
 import { BINAH_MODULES, type ModuleId } from "../binah/modules";
 
 const hrefOf = (id: ModuleId) => BINAH_MODULES.find((m) => m.id === id)?.href ?? "/modulos";
@@ -148,18 +149,15 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
       </a>
 
       <div class="tile tile-wide tile-team hp-card hp-reveal">
-        <span class="tile-glyph">
-          <ModuleGlyph id="operaciones" size={22} />
-        </span>
         <h3>Operaciones, tareas y chat interno</h3>
         <p>La agenda, los proyectos y las conversaciones del equipo, junto a tus clientes y pedidos.</p>
         <ul class="team-parts">
           {
             team.map((part) => (
               <li>
-                <a href={hrefOf(part.id)} class="team-part">
-                  <span class="team-part-title">
-                    <ModuleGlyph id={part.id} size={18} />
+                <a href={hrefOf(part.id)} class="team-part" aria-labelledby={`home-${part.id}`}>
+                  <CatalogPhoto photos={getModulePhotos(part.id)} sizes="(max-width: 700px) calc(100vw - 88px), (max-width: 1080px) 30vw, 250px" />
+                  <span class="team-part-title" id={`home-${part.id}`}>
                     {part.title}
                     <span class="hp-arrow" aria-hidden="true">→</span>
                   </span>
@@ -173,13 +171,13 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
 
       {
         compact.map((m, index) => (
-          <a href={hrefOf(m.id)} class="tile tile-compact hp-card hp-reveal" style={`--d: ${index * 80}ms`}>
-            <span class="tile-glyph">
-              <ModuleGlyph id={m.id} size={22} />
-            </span>
-            <h3>{m.title}</h3>
-            <p>{m.body}</p>
-            <ul class="hp-checks">{m.features.map((f) => <li>{f}</li>)}</ul>
+          <a href={hrefOf(m.id)} class="tile tile-compact hp-card hp-reveal" aria-labelledby={`home-${m.id}`} style={`--d: ${index * 80}ms`}>
+            <CatalogPhoto photos={getModulePhotos(m.id)} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1080px) calc(50vw - 40px), (max-width: 1320px) calc((100vw - 96px) / 3), 408px" />
+            <div class="tile-copy">
+              <h3 id={`home-${m.id}`}>{m.title}</h3>
+              <p>{m.body}</p>
+              <ul class="hp-checks">{m.features.map((f) => <li>{f}</li>)}</ul>
+            </div>
           </a>
         ))
       }
@@ -527,19 +525,6 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
   }
 
   /* Compact tiles */
-  .tile-compact {
-    padding: 26px;
-  }
-  .tile-glyph {
-    margin-bottom: 22px;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--hp-lavender);
-    color: var(--hp-purple);
-  }
   .tile-compact .hp-checks {
     margin-top: 18px;
   }
@@ -551,10 +536,8 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
   .tile-team {
     padding: 26px;
   }
-  .tile-team .tile-glyph {
-    margin-bottom: 22px;
-  }
   .team-parts {
+    flex: 1;
     list-style: none;
     margin: 20px 0 0;
     padding: 0;
@@ -565,7 +548,7 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
   .team-part {
     display: block;
     height: 100%;
-    padding: 16px;
+    overflow: hidden;
     border-radius: 12px;
     background: var(--hp-alt);
     border: 1px solid var(--hp-line);
@@ -579,16 +562,13 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
   }
   .team-part-title {
     display: flex;
+    padding: 16px 15px 0;
     align-items: center;
     gap: 8px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--hp-ink);
-  }
-  .team-part-title :global(svg) {
-    color: var(--hp-purple);
-    flex-shrink: 0;
   }
   .team-part-title .hp-arrow {
     margin-left: auto;
@@ -600,6 +580,7 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
   }
   .team-part .hp-checks {
     margin-top: 12px;
+    padding: 0 15px 16px;
     gap: 6px;
   }
   .team-part .hp-checks li {
@@ -608,7 +589,8 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
 
   /* Pricing CTA tile */
   .tile-cta {
-    padding: 28px;
+    justify-content: center;
+    padding: clamp(28px, 5vw, 68px);
     border-radius: var(--hp-radius);
     color: #fff;
     background:
@@ -632,7 +614,6 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
     color: rgba(255, 255, 255, 0.8);
   }
   .tile-cta-links {
-    margin-top: auto;
     padding-top: 24px;
     display: flex;
     flex-wrap: wrap;
@@ -695,7 +676,6 @@ const bars = [38, 52, 44, 60, 56, 70, 64, 78, 72, 84, 80, 96];
       grid-row: 1 / span 2;
     }
     .tile-copy,
-    .tile-compact,
     .tile-team,
     .tile-cta {
       padding: 22px;

@@ -3,8 +3,9 @@ import type { SectorContent } from "./types";
 export const comercio: SectorContent = {
   path: "/sectores/comercio-y-mayoristas",
   icon: "store",
-  cardAlt: "Una encargada de bodega escanea un paquete antes del despacho.",
-  heroFocus: "87%",
+  cardAlt: "Una encargada de bodega escanea la guía de un paquete de Coordinadora.",
+  heroLocation: "Puerto de Barranquilla",
+  heroFocus: "18%",
   summary: "Coordina ventas al por mayor y al detal con el inventario disponible en cada bodega.",
   seo: {
     title: "Software para comercios y mayoristas en Colombia — Binah",
