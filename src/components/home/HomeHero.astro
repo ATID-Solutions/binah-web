@@ -49,6 +49,10 @@ const clients = [
     <div class="hh-ventana" aria-hidden="true">
       <Image src={ventana} widths={[768, 1088, ventana.width]} sizes="100vw" alt="" priority />
     </div>
+    <div class="hh-ambience" aria-hidden="true">
+      <div class="hp-glow hh-glow-bottom"></div>
+      <div class="hp-glow hh-glow-corner"></div>
+    </div>
 
     <div class="container-binah hh-inner">
       <div class="hh-copy">
@@ -129,14 +133,18 @@ const clients = [
     padding-top: var(--hp-nav-h);
     padding-bottom: clamp(18px, 2vw, 26px);
     border-radius: 0 0 var(--hp-radius-lg) var(--hp-radius-lg);
-    background: #101522;
+    background: var(--hp-charcoal);
   }
-  .hh-ventana {
-    --photo-edge: 0.9;
-    --photo-shade: 0.2;
+  .hh-ventana,
+  .hh-ambience {
     position: absolute;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hh-ventana {
+    --photo-opacity: 0.56;
     max-height: clamp(780px, 56.25vw, 970px);
   }
   .hh-ventana img {
@@ -145,23 +153,58 @@ const clients = [
     height: 100%;
     object-fit: cover;
     object-position: 79% 36%;
+    filter: blur(5px) saturate(1.25);
+    opacity: var(--photo-opacity);
+    transform: scale(1.015);
   }
   .hh-ventana::after {
     content: "";
     position: absolute;
     inset: 0;
-    /* The monument sits at 85–88% of the frame. Its left edge reaches
-       farther behind the headline as the photo is cropped on phones. */
+    /* Keep the photo brightest around the monument on the right. */
     background:
+      linear-gradient(180deg, var(--hp-charcoal), rgba(23, 30, 25, 0.08) 28%, transparent 52%, var(--hp-charcoal) 92%),
       linear-gradient(
-        to right,
-        #101522 30%,
-        rgba(16, 21, 34, 0.98) 54%,
-        rgba(16, 21, 34, var(--photo-edge)) 73%,
-        rgba(16, 21, 34, var(--photo-shade)) 85% 88%,
-        rgba(16, 21, 34, 0.86)
-      ),
-      linear-gradient(to bottom, #101522, rgba(16, 21, 34, 0.16) 29%, rgba(16, 21, 34, 0.08) 48%, #101522 90%);
+        90deg,
+        rgba(23, 30, 25, 0.85),
+        rgba(23, 30, 25, 0.95) 33%,
+        rgba(23, 30, 25, 0.91) 58%,
+        rgba(23, 30, 25, 0.73) 75%,
+        transparent 84% 89%,
+        rgba(23, 30, 25, 0.79)
+      );
+  }
+  .hh-ambience {
+    --glow-opacity: 0.62;
+  }
+  .hh-ambience::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.74;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.083) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.083) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 75% 90% at 49% 4%, #000 10%, transparent 83%);
+    mask-image: radial-gradient(ellipse 75% 90% at 49% 4%, #000 10%, transparent 83%);
+  }
+  .hh-glow-bottom {
+    width: clamp(780px, 88vw, 1390px);
+    height: 85%;
+    left: 50%;
+    bottom: -36%;
+    transform: translateX(-50%);
+    opacity: var(--glow-opacity);
+  }
+  .hh-glow-corner {
+    width: max(600px, 62vw);
+    height: 78%;
+    right: -21%;
+    top: -29%;
+    opacity: calc(var(--glow-opacity) * 0.82);
   }
 
   .hh-inner {
@@ -297,11 +340,14 @@ const clients = [
   }
 
   @media (max-width: 1200px) {
-    .hh-ventana {
-      --photo-shade: 0.62;
-    }
     .hh-ventana img {
       object-position: 82% 40%;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .hh-ventana img {
+      opacity: calc(var(--photo-opacity) * 0.62);
     }
   }
 
@@ -316,11 +362,20 @@ const clients = [
 
   @media (max-width: 700px) {
     .hh-ventana {
-      --photo-edge: 0.68;
       max-height: 850px;
     }
     .hh-ventana img {
       object-position: 87% 50%;
+    }
+    .hh-ventana::after {
+      background:
+        linear-gradient(180deg, var(--hp-charcoal), transparent 30%, rgba(23, 30, 25, 0.2) 54%, var(--hp-charcoal) 90%),
+        linear-gradient(90deg, rgba(23, 30, 25, 0.88), rgba(23, 30, 25, 0.76) 45%, transparent 80%, rgba(23, 30, 25, 0.38));
+    }
+    .hh-glow-bottom {
+      width: 140%;
+      height: 66%;
+      bottom: -26%;
     }
   }
 
