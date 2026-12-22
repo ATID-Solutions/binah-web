@@ -132,6 +132,7 @@ const clients = [
     background: #101522;
   }
   .hh-ventana {
+    --photo-edge: 0.9;
     --photo-shade: 0.2;
     position: absolute;
     inset: 0;
@@ -149,12 +150,14 @@ const clients = [
     content: "";
     position: absolute;
     inset: 0;
+    /* The monument sits at 85–88% of the frame. Its left edge reaches
+       farther behind the headline as the photo is cropped on phones. */
     background:
       linear-gradient(
         to right,
         #101522 30%,
         rgba(16, 21, 34, 0.98) 54%,
-        rgba(16, 21, 34, 0.9) 73%,
+        rgba(16, 21, 34, var(--photo-edge)) 73%,
         rgba(16, 21, 34, var(--photo-shade)) 85% 88%,
         rgba(16, 21, 34, 0.86)
       ),
@@ -313,6 +316,7 @@ const clients = [
 
   @media (max-width: 700px) {
     .hh-ventana {
+      --photo-edge: 0.68;
       max-height: 850px;
     }
     .hh-ventana img {
