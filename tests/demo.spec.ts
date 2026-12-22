@@ -32,5 +32,8 @@ test("only a single matching public service can supply the booking handle", asyn
   for (const list of [[other], [demo, demo], [{ ...demo, handle: "../otro" }], []]) {
     expect(await catalog(list)).toContain("https://wa.me/");
   }
+  for (const response of [new Response(null, { status: 503 }), Response.json({ status: "success", value: null })]) {
+    expect(await demoDestination(async () => response)).toContain("https://wa.me/");
+  }
   expect(await demoDestination(async () => { throw new Error("timeout"); })).toContain("https://wa.me/");
 });
