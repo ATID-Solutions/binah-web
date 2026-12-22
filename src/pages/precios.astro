@@ -5,6 +5,7 @@ import Footer from "../components/binah/Footer.astro";
 import PageHero from "../components/marketing/PageHero.astro";
 import Reveal from "../components/marketing/Reveal.astro";
 import HomeCta from "../components/home/HomeCta.astro";
+import { demoHref } from "../lib/demo";
 import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
 import "../styles/marketing.css";
 
@@ -12,7 +13,6 @@ const starterHref = waUrl(WA_MESSAGES.pricingStarter);
 const proHref = waUrl(WA_MESSAGES.pricingPro);
 const businessHref = waUrl(WA_MESSAGES.pricingBusiness);
 const scaleHref = waUrl(WA_MESSAGES.pricingScale);
-const demoHref = waUrl(WA_MESSAGES.demo);
 
 const faqs = [
   {
@@ -299,7 +299,7 @@ const perks = [
     <HomeCta
       demoHref={demoHref}
       eyebrow="¿Aún dudando?"
-      heading="La demo es gratis. Y dura 30 minutos."
+      heading="Elige un horario para tu demo gratis."
       lead="Te mostramos Binah con tu operación real y te ayudamos a elegir el plan y los módulos que de verdad necesitas."
       secondaryLabel="Conoce al equipo"
       secondaryHref="/nosotros"

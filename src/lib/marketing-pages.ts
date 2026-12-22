@@ -42,8 +42,6 @@ export interface MarketingPageDetail {
   capabilities: string[];
   faqs: MarketingPageFaq[];
   related: MarketingPageLink[];
-  /** WhatsApp text for the demo button; defaults to one built from the H1. */
-  demoMessage?: string;
   sources?: MarketingPageLink[];
   disclaimer?: string;
   sitemapPriority: string;
@@ -1500,7 +1498,6 @@ const additionalSolutions: Array<
     h1: "Número de WhatsApp bloqueado: que no vuelva a pasar.",
     lead:
       "Casi siempre pasa por lo mismo: envíos masivos desde la app, herramientas no oficiales o contactos que te bloquean y reportan. Así recuperas el control y vendes por la API oficial de WhatsApp Business sin arriesgar el número.",
-    demoMessage: "Hola, bloquearon nuestro número de WhatsApp y queremos pasar a la API oficial con Binah.",
     moduleId: "crm",
     moduleName: "CRM & Agentes",
     searchIntent:
@@ -1603,7 +1600,6 @@ const additionalSolutions: Array<
     h1: "Límite de mensajes en WhatsApp y cómo subirlo.",
     lead:
       "Si la app dice «Tu cuenta está restringida en este momento», no puedes escribirle a contactos nuevos por un tiempo. En la API oficial, Meta limita a cuántas personas puedes escribir primero en 24 horas: empiezas en 250 y puedes llegar a ilimitado.",
-    demoMessage: "Hola, queremos subir el límite de mensajes de WhatsApp con la API oficial en Binah.",
     moduleId: "crm",
     moduleName: "CRM & Agentes",
     searchIntent:
@@ -1725,7 +1721,6 @@ export const ADDITIONAL_SEO_FEATURE_PAGES: MarketingPageDetail[] = additionalSol
   capabilities: page.capabilities,
   faqs: page.faqs ?? commonFaqs(page.title.replace(" — Binah", "").toLowerCase(), page.moduleName),
   related: page.related,
-  demoMessage: page.demoMessage,
   sources: page.sources,
   disclaimer: page.disclaimer,
   sitemapPriority: page.priority === "P1" ? "0.8" : "0.68",

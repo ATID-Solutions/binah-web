@@ -80,8 +80,7 @@ test("sector content, structured data and links work without JavaScript", async 
       await expect(details.nth(i).locator("p")).toHaveText(question.acceptedAnswer.text);
     }
 
-    const demo = page.locator('main a[href^="https://wa.me/"]').first();
-    expect(new URL((await demo.getAttribute("href"))!).searchParams.get("text")).toBe(sector.demoMessage);
+    await expect(page.locator('main a[href="/agendar-demo"]')).toHaveCount(2);
     await expect(page.locator('main a[href="/precios"]').first()).toBeVisible();
     for (const slug of sector.solutions.slugs) {
       await expect(page.locator(`main a[href="/${slug}"]`)).toHaveCount(1);

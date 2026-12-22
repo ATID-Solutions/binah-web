@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import ReportsShot from "../components/modules/shots/ReportsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -14,7 +13,6 @@ const content: ModuleContent = {
     description:
       "Dashboards que combinan ventas, operaciones, finanzas y soporte — porque todo vive en la misma base de datos.",
   },
-  demoMessage: WA_MESSAGES.moduleReportes,
   hero: {
     crumb: "Reportes",
     eyebrow: "Módulo 10 · Reportes",

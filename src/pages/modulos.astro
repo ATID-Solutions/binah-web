@@ -12,12 +12,11 @@ import { getModulePhotos } from "../components/marketing/catalogPhotos";
 import panorama from "../assets/modulos/modulos-hero.jpg";
 import { BINAH_MODULES, MODULE_LOGOS } from "../components/binah/modules";
 import { FEATURED_SOLUTIONS } from "../lib/marketing-pages";
-import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
+import { demoHref } from "../lib/demo";
 import "../styles/marketing.css";
 
 export const prerender = true;
 
-const demoHref = waUrl(WA_MESSAGES.demo);
 // Display names that differ from the module data (which also feeds each
 // module page's SEO title).
 const displayName: Partial<Record<string, string>> = { soporte: "Tickets de soporte" };
@@ -133,7 +132,7 @@ const modules = BINAH_MODULES.map((m) => ({ ...m, title: displayName[m.id] ?? m.
       demoHref={demoHref}
       eyebrow="Arma tu combinación"
       heading="Empieza con un módulo. Crece con todos."
-      lead="Te mostramos en 30 minutos qué módulos necesita tu operación hoy y cómo se conectan cuando crezcas."
+      lead="Te mostramos qué módulos necesita tu operación hoy y cómo se conectan cuando crezcas."
     />
   </main>
   <Footer />

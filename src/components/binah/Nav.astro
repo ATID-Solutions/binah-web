@@ -1,5 +1,5 @@
 ---
-import { waUrl, WA_MESSAGES } from "./whatsapp";
+import { demoHref } from "../../lib/demo";
 import MetaBand from "./MetaBand.astro";
 
 interface Props {
@@ -17,7 +17,6 @@ const links = [
   { href: "/nosotros", label: isEnglish ? "About" : "Nosotros", key: "nosotros" },
 ] as const;
 
-const demoHref = waUrl(WA_MESSAGES.demo);
 const appHref = "https://app.binah.co";
 ---
 

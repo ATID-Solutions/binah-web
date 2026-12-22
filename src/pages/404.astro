@@ -2,11 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/binah/Nav.astro";
 import Footer from "../components/binah/Footer.astro";
-import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
+import { demoHref } from "../lib/demo";
 
 Astro.response.status = 404;
 
-const demoHref = waUrl(WA_MESSAGES.demo);
 const requestedPath = Astro.url.pathname;
 ---
 

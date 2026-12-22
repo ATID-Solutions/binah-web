@@ -8,7 +8,7 @@ import Footer from "../../components/binah/Footer.astro";
 import HomeCta from "../../components/home/HomeCta.astro";
 import PageHero from "../../components/marketing/PageHero.astro";
 import Reveal from "../../components/marketing/Reveal.astro";
-import { waUrl, WA_MESSAGES } from "../../components/binah/whatsapp";
+import { demoHref } from "../../lib/demo";
 import { getSectorPhotos } from "../../components/marketing/catalogPhotos";
 import { sectors } from "../../data/sectors";
 import { absoluteUrl } from "../../lib/seo";
@@ -81,7 +81,7 @@ const structuredData = {
     </PageHero>
 
     <HomeCta
-      demoHref={waUrl(WA_MESSAGES.demo)}
+      demoHref={demoHref}
       eyebrow="Demo con tu equipo"
       heading="¿Tu negocio combina varios sectores?"
       lead="Cuéntanos cómo atiendes a un cliente, desde la primera pregunta hasta el cobro. En la demo te mostramos los módulos que usarías en cada paso."

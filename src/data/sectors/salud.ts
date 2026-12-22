@@ -12,7 +12,6 @@ export const salud: SectorContent = {
     description:
       "Gestiona citas en consultorios, centros de estética y salones de belleza. Coordina profesionales, cabinas y reservas por Instagram y WhatsApp.",
   },
-  demoMessage: "Hola, quiero conocer la agenda de Binah para coordinar citas, profesionales y espacios.",
   hero: {
     crumb: "Salud, belleza y citas",
     eyebrow: "Agenda · Colombia",

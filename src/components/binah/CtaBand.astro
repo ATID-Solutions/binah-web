@@ -1,5 +1,5 @@
 ---
-import { waUrl, WA_MESSAGES } from "./whatsapp";
+import { demoHref, opensNewTab } from "../../lib/demo";
 
 interface Props {
   eyebrow?: string;
@@ -17,16 +17,14 @@ const {
   heading,
   body,
   primaryLabel = "Agendar demo",
-  primaryHref = waUrl(WA_MESSAGES.demo),
+  primaryHref = demoHref,
   secondaryLabel,
   secondaryHref,
   id,
 } = Astro.props;
 
-// Open external WhatsApp/mailto/tel in a new tab; keep internal links in-page.
-const isExternal = /^(https?:|mailto:|tel:)/i.test(primaryHref);
-const isSecondaryExternal =
-  !!secondaryHref && /^(https?:|mailto:|tel:)/i.test(secondaryHref);
+const isExternal = opensNewTab(primaryHref);
+const isSecondaryExternal = !!secondaryHref && opensNewTab(secondaryHref);
 ---
 
 <div class="cta-band" id={id}>

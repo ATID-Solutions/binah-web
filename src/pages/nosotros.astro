@@ -8,11 +8,11 @@ import HomeCta from "../components/home/HomeCta.astro";
 import ChannelIcon from "../components/binah/ChannelIcon.astro";
 import ColombiaHexMap from "../components/marketing/ColombiaHexMap.astro";
 import reviewsCache from "../data/google-reviews-cache.json";
+import { demoHref } from "../lib/demo";
 import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
 import "../styles/marketing.css";
 
 const careersHref = waUrl(WA_MESSAGES.careers);
-const demoHref = waUrl(WA_MESSAGES.demo);
 const rating = (reviewsCache as { rating: number | null }).rating;
 
 const pillars = [

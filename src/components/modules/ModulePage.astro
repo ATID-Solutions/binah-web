@@ -16,7 +16,7 @@ import AgentMascot from "../binah/mascot/AgentMascot.tsx";
 import ChannelIcon from "../binah/ChannelIcon.astro";
 import { ModuleGlyph } from "../binah/brands";
 import { BINAH_MODULES, type ModuleId } from "../binah/modules";
-import { waUrl } from "../binah/whatsapp";
+import { demoHref } from "../../lib/demo";
 import { ALL_SEO_FEATURE_PAGES } from "../../lib/marketing-pages";
 import { absoluteUrl } from "../../lib/seo";
 import { ICONS } from "./icons";
@@ -30,7 +30,6 @@ interface Props {
 }
 
 const { content: c } = Astro.props;
-const demoHref = waUrl(c.demoMessage);
 const isSector = "example" in c;
 const photos = isSector ? getSectorPhotos(c) : getModulePhotos(c.id);
 const parent = isSector

@@ -13,7 +13,7 @@ import {
 } from "../lib/marketing-pages";
 import { absoluteUrl } from "../lib/seo";
 import { sectors } from "../data/sectors";
-import { waUrl } from "../components/binah/whatsapp";
+import { demoHref } from "../lib/demo";
 
 const slug = Astro.params.slug ?? "";
 const page = getMarketingPageBySlug(slug);
@@ -22,9 +22,6 @@ if (!page) {
   Astro.response.status = 404;
 }
 
-const demoHref = page
-  ? waUrl(page.demoMessage ?? `Hola, quiero conocer ${page.h1.replace(/\.$/, "")} en Binah.`)
-  : waUrl("Hola, quisiera más información sobre Binah.");
 
 const pageTitle = page?.title ?? "Página no encontrada — Binah";
 const pageDescription =

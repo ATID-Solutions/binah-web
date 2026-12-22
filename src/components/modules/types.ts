@@ -51,8 +51,6 @@ export interface ModuleContent {
   /** Page path, e.g. "/modulo-crm". */
   path: string;
   seo: { title: string; description: string };
-  /** WhatsApp message for the demo buttons. */
-  demoMessage: string;
   hero: {
     crumb: string;
     eyebrow: string;
