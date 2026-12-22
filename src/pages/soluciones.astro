@@ -8,10 +8,8 @@ import HomeCta from "../components/home/HomeCta.astro";
 import { ModuleGlyph } from "../components/binah/brands";
 import { BINAH_MODULES } from "../components/binah/modules";
 import { ALL_SEO_FEATURE_PAGES, FEATURED_SOLUTIONS } from "../lib/marketing-pages";
-import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
+import { demoHref } from "../lib/demo";
 import "../styles/marketing.css";
-
-const demoHref = waUrl(WA_MESSAGES.demo);
 
 // Every solution page, grouped by the module it belongs to (in module order),
 // so visitors browse by area instead of by internal priority.
@@ -128,7 +126,7 @@ const groups = BINAH_MODULES.map((module) => ({
       demoHref={demoHref}
       eyebrow="Soluciones Binah"
       heading="Cuéntanos tu problema. Te mostramos la solución."
-      lead="En 30 minutos vemos tu operación real y te mostramos cómo se resuelve en Binah, con tus canales, tu catálogo y tu equipo."
+      lead="Cuéntanos cómo trabajas. Te mostramos cómo usar Binah con tus canales, tu catálogo y tu equipo."
     />
   </main>
   <Footer />

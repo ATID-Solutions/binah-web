@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import TasksShot from "../components/modules/shots/TasksShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -13,7 +12,6 @@ const content: ModuleContent = {
     title: "Tareas — Binah",
     description: "Tableros, listas y cronogramas para que los equipos avancen sin saltar entre cinco apps.",
   },
-  demoMessage: WA_MESSAGES.moduleTareas,
   hero: {
     crumb: "Tareas",
     eyebrow: "Módulo 08 · Tareas",

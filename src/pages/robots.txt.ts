@@ -5,6 +5,7 @@ export const GET = () =>
 Allow: /
 Disallow: /*/public/data-treatment-policy/
 Disallow: /p/
+Disallow: /agendar-demo
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 `, {

@@ -12,7 +12,6 @@ export const educacion: SectorContent = {
     description:
       "Gestiona admisiones, matrículas y renovaciones en Colombia. Conecta formularios, clases de prueba, seguimiento de aspirantes y pagos en el CRM de Binah.",
   },
-  demoMessage: "Hola, quiero conocer Binah para organizar inscripciones, pagos y renovaciones en mi academia.",
   hero: {
     crumb: "Educación y membresías",
     eyebrow: "Admisiones · Colombia",

@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import PaymentsShot from "../components/modules/shots/PaymentsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -13,7 +12,6 @@ const content: ModuleContent = {
     title: "Pagos — Binah",
     description: "Links de pago, cobros recurrentes y conciliación automática con tu facturación electrónica.",
   },
-  demoMessage: WA_MESSAGES.modulePagos,
   hero: {
     crumb: "Pagos",
     eyebrow: "Módulo 09 · Pagos",

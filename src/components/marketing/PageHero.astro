@@ -1,4 +1,5 @@
 ---
+import { opensNewTab } from "../../lib/demo";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -49,7 +50,6 @@ const {
   secondaryHref,
   straddle = 220,
 } = Astro.props;
-const isExternal = (href: string) => /^(https?:|mailto:|tel:)/i.test(href);
 const hasStraddle = Astro.slots.has("straddle");
 ---
 
@@ -121,8 +121,8 @@ const hasStraddle = Astro.slots.has("straddle");
               {primaryLabel && primaryHref && (
                 <a
                   href={primaryHref}
-                  target={isExternal(primaryHref) ? "_blank" : undefined}
-                  rel={isExternal(primaryHref) ? "noopener noreferrer" : undefined}
+                  target={opensNewTab(primaryHref) ? "_blank" : undefined}
+                  rel={opensNewTab(primaryHref) ? "noopener noreferrer" : undefined}
                   class="hp-btn hp-btn-primary"
                 >
                   {primaryLabel} <span class="hp-arrow" aria-hidden="true">→</span>
@@ -131,8 +131,8 @@ const hasStraddle = Astro.slots.has("straddle");
               {secondaryLabel && secondaryHref && (
                 <a
                   href={secondaryHref}
-                  target={isExternal(secondaryHref) ? "_blank" : undefined}
-                  rel={isExternal(secondaryHref) ? "noopener noreferrer" : undefined}
+                  target={opensNewTab(secondaryHref) ? "_blank" : undefined}
+                  rel={opensNewTab(secondaryHref) ? "noopener noreferrer" : undefined}
                   class="hp-btn hp-btn-ghost-dark"
                 >
                   {secondaryLabel}

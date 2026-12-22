@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import InvoicingShot from "../components/modules/shots/InvoicingShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -14,7 +13,6 @@ const content: ModuleContent = {
     description:
       "Cumplimiento total con la regulación colombiana. Genera, firma y envía cada documento electrónico requerido automáticamente.",
   },
-  demoMessage: WA_MESSAGES.moduleFacturacion,
   hero: {
     crumb: "Facturación",
     eyebrow: "Módulo 04 · Facturación electrónica",

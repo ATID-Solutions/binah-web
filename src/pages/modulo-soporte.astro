@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import SupportShot from "../components/modules/shots/SupportShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -14,7 +13,6 @@ const content: ModuleContent = {
     description:
       "Gestiona tickets de soporte, responsables, prioridades, SLA, historial de cliente y reportes de atención desde Binah.",
   },
-  demoMessage: WA_MESSAGES.moduleSupport,
   hero: {
     crumb: "Tickets de soporte",
     eyebrow: "Módulo 02 · Soporte",

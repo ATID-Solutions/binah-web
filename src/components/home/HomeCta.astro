@@ -1,4 +1,5 @@
 ---
+import { opensNewTab } from "../../lib/demo";
 import { ModuleGlyph } from "../binah/brands";
 import { BINAH_MODULES } from "../binah/modules";
 
@@ -18,12 +19,11 @@ const {
   demoHref,
   eyebrow = "Empieza hoy",
   heading = "Una demo. Cero compromisos. Todas las respuestas.",
-  lead = "30 minutos con nuestro equipo para ver Binah aplicado a tu negocio: tus canales, tu catálogo y tu operación real. La implementación la hace nuestro equipo.",
+  lead = "Elige un horario para ver cómo funciona Binah con tus canales, tu catálogo y tu equipo. Te confirmaremos la cita por correo.",
   primaryLabel = "Agendar demo",
   secondaryLabel = "Ver precios",
   secondaryHref = "/precios",
 } = Astro.props;
-const isExternal = (href: string) => /^(https?:|mailto:|tel:)/i.test(href);
 const orbit = BINAH_MODULES.map((module, index) => ({
   id: module.id,
   angle: (360 / BINAH_MODULES.length) * index,
@@ -41,8 +41,8 @@ const orbit = BINAH_MODULES.map((module, index) => ({
         <div class="cta-actions">
           <a
             href={demoHref}
-            target={isExternal(demoHref) ? "_blank" : undefined}
-            rel={isExternal(demoHref) ? "noopener noreferrer" : undefined}
+            target={opensNewTab(demoHref) ? "_blank" : undefined}
+            rel={opensNewTab(demoHref) ? "noopener noreferrer" : undefined}
             class="hp-btn hp-btn-primary"
           >
             {primaryLabel} <span class="hp-arrow" aria-hidden="true">→</span>
@@ -51,8 +51,8 @@ const orbit = BINAH_MODULES.map((module, index) => ({
             secondaryLabel && secondaryHref && (
               <a
                 href={secondaryHref}
-                target={isExternal(secondaryHref) ? "_blank" : undefined}
-                rel={isExternal(secondaryHref) ? "noopener noreferrer" : undefined}
+                target={opensNewTab(secondaryHref) ? "_blank" : undefined}
+                rel={opensNewTab(secondaryHref) ? "noopener noreferrer" : undefined}
                 class="hp-btn hp-btn-ghost-dark"
               >
                 {secondaryLabel}

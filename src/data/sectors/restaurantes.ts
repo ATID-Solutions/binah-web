@@ -12,7 +12,6 @@ export const restaurantes: SectorContent = {
     description:
       "Publica la carta de tu restaurante, recibe pedidos y calcula la tarifa del domicilio por sede. Organiza pagos y reservas en Colombia con Binah.",
   },
-  demoMessage: "Hola, quiero una demo del menú digital, los domicilios y las reservas para mi restaurante.",
   hero: {
     crumb: "Restaurantes",
     eyebrow: "Domicilios · Colombia",

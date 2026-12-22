@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import TeamChatShot from "../components/modules/shots/TeamChatShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -13,7 +12,6 @@ const content: ModuleContent = {
     title: "Chat Interno — Binah",
     description: "Canales, mensajes directos e hilos dentro de la misma plataforma donde tu equipo ya trabaja.",
   },
-  demoMessage: WA_MESSAGES.moduleChat,
   hero: {
     crumb: "Chat interno",
     eyebrow: "Módulo 06 · Chat interno",

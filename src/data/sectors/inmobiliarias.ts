@@ -12,7 +12,6 @@ export const inmobiliarias: SectorContent = {
     description:
       "Organiza interesados, inmuebles y visitas en un CRM inmobiliario. Asigna cada oportunidad a un asesor y retoma las consultas por chat o teléfono.",
   },
-  demoMessage: "Hola, quiero ver cómo gestionar interesados, inmuebles y visitas en una demo de Binah.",
   hero: {
     crumb: "Inmobiliarias",
     eyebrow: "Inmuebles · Colombia",

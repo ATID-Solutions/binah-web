@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import SalesShot from "../components/modules/shots/SalesShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -14,7 +13,6 @@ const content: ModuleContent = {
     description:
       "Centraliza ventas, pedidos, inventario, despachos, transportadoras colombianas y notificaciones de clientes desde Binah.",
   },
-  demoMessage: WA_MESSAGES.moduleVentas,
   hero: {
     crumb: "Ventas e inventario",
     eyebrow: "Módulo 03 · Ventas",

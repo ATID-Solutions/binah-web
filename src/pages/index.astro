@@ -14,12 +14,12 @@ import HomeIntegrations from "../components/home/HomeIntegrations.astro";
 import HomeReviews from "../components/home/HomeReviews.astro";
 import HomeCta from "../components/home/HomeCta.astro";
 import Reveal from "../components/marketing/Reveal.astro";
+import { demoHref } from "../lib/demo";
 import { waUrl, WA_MESSAGES } from "../components/binah/whatsapp";
 import "../styles/marketing.css";
 
 export const prerender = true;
 
-const demoHref = waUrl(WA_MESSAGES.demo);
 const chatFallbackHref = waUrl(WA_MESSAGES.general);
 ---
 

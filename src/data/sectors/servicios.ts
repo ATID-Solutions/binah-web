@@ -12,7 +12,6 @@ export const servicios: SectorContent = {
     description:
       "Gestiona solicitudes de soporte por correo, llamadas y WhatsApp. Asigna tickets, controla tiempos de respuesta y coordina visitas técnicas con Binah.",
   },
-  demoMessage: "Hola, quiero ver cómo usar Binah para gestionar tickets, tiempos de respuesta y visitas técnicas.",
   hero: {
     crumb: "Servicios y soporte",
     eyebrow: "Atención al cliente · Colombia",

@@ -2,7 +2,6 @@
 import ModulePage from "../components/modules/ModulePage.astro";
 import OperationsShot from "../components/modules/shots/OperationsShot.astro";
 import type { ModuleContent } from "../components/modules/types";
-import { WA_MESSAGES } from "../components/binah/whatsapp";
 
 export const prerender = true;
 
@@ -14,7 +13,6 @@ const content: ModuleContent = {
     description:
       "Centraliza agenda, asignación de personal, seguimiento de servicios y soporte postventa en un único panel.",
   },
-  demoMessage: WA_MESSAGES.moduleOperaciones,
   hero: {
     crumb: "Operaciones",
     eyebrow: "Módulo 07 · Operaciones",

@@ -12,7 +12,6 @@ export const comercio: SectorContent = {
     description:
       "Cotiza pedidos, reserva inventario por bodega y prepara despachos. Conecta ventas mayoristas y al detal con pagos y facturación electrónica DIAN.",
   },
-  demoMessage: "Hola, quiero una demo de Binah para cotizar pedidos y manejar inventario y despachos.",
   hero: {
     crumb: "Comercio y mayoristas",
     eyebrow: "Ventas · Colombia",
