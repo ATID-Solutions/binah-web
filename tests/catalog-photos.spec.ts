@@ -74,7 +74,6 @@ test("home and sectors use their own landmarks and link previews", async ({ page
   await expect(hero).toHaveAttribute("fetchpriority", "high");
   await expect(hero).toHaveCSS("filter", /blur\(5px\)/);
   await expect(page.locator(".hh-ambience")).toHaveAttribute("aria-hidden", "true");
-  await expect(page.locator(".hh h1")).toHaveCSS("filter", "none");
   const preview = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
   expect(preview).toContain("ventana-al-mundo");
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);

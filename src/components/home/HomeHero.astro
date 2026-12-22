@@ -144,6 +144,7 @@ const clients = [
     pointer-events: none;
   }
   .hh-ventana {
+    --photo-opacity: 0.56;
     max-height: clamp(780px, 56.25vw, 970px);
   }
   .hh-ventana img {
@@ -153,7 +154,7 @@ const clients = [
     object-fit: cover;
     object-position: 79% 36%;
     filter: blur(5px) saturate(1.25);
-    opacity: 0.56;
+    opacity: var(--photo-opacity);
     transform: scale(1.015);
   }
   .hh-ventana::after {
@@ -173,6 +174,9 @@ const clients = [
         rgba(23, 30, 25, 0.79)
       );
   }
+  .hh-ambience {
+    --glow-opacity: 0.62;
+  }
   .hh-ambience::before {
     content: "";
     position: absolute;
@@ -184,6 +188,7 @@ const clients = [
       linear-gradient(90deg, rgba(255, 255, 255, 0.083) 1px, transparent 1px);
     background-size: 64px 64px;
     background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 75% 90% at 49% 4%, #000 10%, transparent 83%);
     mask-image: radial-gradient(ellipse 75% 90% at 49% 4%, #000 10%, transparent 83%);
   }
   .hh-glow-bottom {
@@ -192,14 +197,14 @@ const clients = [
     left: 50%;
     bottom: -36%;
     transform: translateX(-50%);
-    opacity: 0.62;
+    opacity: var(--glow-opacity);
   }
   .hh-glow-corner {
     width: max(600px, 62vw);
     height: 78%;
     right: -21%;
     top: -29%;
-    opacity: calc(0.62 * 0.82);
+    opacity: calc(var(--glow-opacity) * 0.82);
   }
 
   .hh-inner {
@@ -342,7 +347,7 @@ const clients = [
 
   @media (max-width: 1100px) {
     .hh-ventana img {
-      opacity: calc(0.56 * 0.62);
+      opacity: calc(var(--photo-opacity) * 0.62);
     }
   }
 
