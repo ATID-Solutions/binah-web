@@ -6,8 +6,8 @@
    ---------------------------------------------------------------- */
 .hp {
   /* Brand */
-  --hp-purple: #4d37f6;
-  --hp-purple-strong: #3b25e6;
+  --hp-purple: var(--brand-purple);
+  --hp-purple-strong: var(--brand-purple-strong);
   --hp-purple-light: #9c8fff; /* purple for text on charcoal (6.3:1) */
   --hp-lavender: #ede9fe;
   --hp-charcoal: #171e19;
@@ -546,7 +546,7 @@ body[data-nav="overlay"] .nav[data-tone="light"] .logo-dark {
 body[data-nav="overlay"] .nav-cta .btn-primary {
   display: none;
 }
-body[data-nav="overlay"] .nav-cta .btn-ghost {
+body[data-nav="overlay"] .nav-cta .btn-brand {
   border-radius: 12px;
 }
 

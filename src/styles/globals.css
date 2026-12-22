@@ -29,6 +29,8 @@
 }
 
 :root {
+  --brand-purple: #4d37f6;
+  --brand-purple-strong: #3b25e6;
   --bg: #fafaf8;
   --bg-alt: #f2f2ee;
   --ink: #0a0a0a;
@@ -263,6 +265,13 @@
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--ink); color: var(--bg); }
 .btn-primary:hover { background: var(--ink-soft); }
+.btn-brand {
+  background: var(--brand-purple);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px -6px rgba(77, 55, 246, 0.6);
+}
+.btn-brand:hover { background: var(--brand-purple-strong); }
+.btn-brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .btn-ghost { color: var(--ink); }
 .btn-ghost:hover { background: var(--bg-alt); }
 .btn-outline { border-color: var(--line-strong); }
